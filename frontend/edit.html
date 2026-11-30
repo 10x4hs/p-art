@@ -1,4 +1,4 @@
-<!doctype html>
+<!doctype html> <!-- [뜻/역할] HTML5 문서라고 알려요 · [문법] 문서 형식 선언 · [작성 이유] 없으면 옛날 호환 모드로 그려져요 -->
 <!-- ==========================================================================
   [파일 개요] 새 작품을 걸거나(`/edit.html`) 기존 내 작품을 고치는(`/edit.html?id=번호`) 페이지예요.
   - 왼쪽 입력 폼에 글자를 치거나 사진을 고르는 즉시 오른쪽 미리보기 카드(`.prev`)가 실시간으로 바뀌어요.
@@ -6,196 +6,348 @@
   - 사진을 올릴 때는 브라우저 `<canvas>`(`shrink()`)에서 긴 변 1600px JPEG로 먼저 가볍게 줄여서 전송해요.
   [비유] 작품을 액자에 끼워 보고 이름표를 다듬어 전시실 벽에 걸기 직전의 작가 작업실이에요.
 =========================================================================== -->
+<!-- [뜻/역할] 문서 뿌리 요소, 한국어 문서 · [문법] lang="ko" · [작성 이유] 낭독기·번역 제안이 한국어로 맞게 동작해요 -->
 <html lang="ko">
+<!-- [뜻/역할] 안 보이는 문서 정보 영역 시작 · [문법] head 여는 태그 · [작성 이유] 준비물을 본문보다 먼저 읽게 해요 -->
 <head>
+<!-- [뜻/역할] UTF-8 인코딩과 휴대폰 화면 폭 설정 · [문법] 빈 태그 meta 두 개 · [작성 이유] 한글 깨짐과 깨알 글씨를 막아요 -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- [뜻/역할] 브라우저 탭 제목 · [문법] title 태그 · [작성 이유] 어떤 페이지인지 탭에서 바로 알아요 -->
 <title>작품 걸기 · PART</title>
 <!-- [뜻/역할] 공유 미리보기 기본 메타 태그예요. -->
+<!-- [뜻/역할] 사이트 소개 문장 · [문법] name="description" · [작성 이유] 검색·공유 카드에 설명이 나와요 -->
 <meta name="description" content="수행평가로 만든 웹페이지·게임·도구를 링크 대신 작품처럼 걸어 두는 학생 전시관이에요.">
+<!-- [뜻/역할] 웹사이트 종류와 이름 PART · [문법] Open Graph는 property 속성 · [작성 이유] 메신저 카드에 사이트 이름이 나와요 -->
 <meta property="og:type" content="website"><meta property="og:site_name" content="PART">
+<!-- [뜻/역할] 공유 카드 제목 · [문법] og:title · [작성 이유] 카드 제목을 직접 정해요 -->
 <meta property="og:title" content="PART · 학생 작품 전시관">
+<!-- [뜻/역할] 공유 카드 설명 · [문법] og:description · [작성 이유] 무슨 사이트인지 알려요 -->
 <meta property="og:description" content="수행평가로 만든 웹페이지·게임·도구를 링크 대신 작품처럼 걸어 두는 학생 전시관이에요.">
+<!-- [뜻/역할] 공유 카드 사진 · [문법] https 전체 주소 · [작성 이유] 메신저 서버가 밖에서 가져가야 해서 절대 주소예요 -->
 <meta property="og:image" content="https://p-art.swx2.workers.dev/img/hero.jpg">
+<!-- [뜻/역할] 이 페이지 공식 주소 · [문법] og:url · [작성 이유] 공유 주소를 하나로 묶어요 -->
 <meta property="og:url" content="https://p-art.swx2.workers.dev/edit.html">
+<!-- [뜻/역할] 트위터 큰 사진 카드 · [문법] twitter:card · [작성 이유] 큰 사진이 눈에 띄어요 -->
 <meta name="twitter:card" content="summary_large_image">
+<!-- [뜻/역할] 트위터 카드 제목 · [문법] twitter:title · [작성 이유] 트위터에도 같은 제목 -->
 <meta name="twitter:title" content="PART · 학생 작품 전시관">
+<!-- [뜻/역할] 트위터 카드 설명 · [문법] twitter:description · [작성 이유] 트위터에도 같은 설명 -->
 <meta name="twitter:description" content="수행평가로 만든 웹페이지·게임·도구를 링크 대신 작품처럼 걸어 두는 학생 전시관이에요.">
+<!-- [뜻/역할] 트위터 카드 사진 · [문법] 절대 주소 · [작성 이유] og:image와 같은 이유 -->
 <meta name="twitter:image" content="https://p-art.swx2.workers.dev/img/hero.jpg">
+<!-- [뜻/역할] 저장된 테마가 밝은 테마면 그리기 전에 html에 light 클래스를 붙여요 · [문법] localStorage.getItem, classList.add, try/catch를 한 줄로 · [작성 이유] CSS보다 먼저 실행해 화면 깜빡임을 막고, 저장소가 막혀도 에러가 안 나요 (setTheme: app.js:55) -->
 <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+<!-- [뜻/역할] 글꼴 서버에 미리 연결 · [문법] rel="preconnect" · [작성 이유] 글꼴을 조금 더 빨리 받아요 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- [뜻/역할] 영문·한글(+고정폭 JetBrains Mono) 글꼴을 받아요 · [문법] family=이름:wght@굵기 를 &로 잇기, display=swap · [작성 이유] 기기마다 같은 글꼴, .mono 라벨은 고정폭 글꼴(style.css:31) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<!-- [뜻/역할] 사이트 공통 CSS · [문법] 사이트 기준 주소 · [작성 이유] 모든 페이지 디자인을 통일해요 -->
 <link rel="stylesheet" href="/style.css">
+<!-- [뜻/역할] 머리 영역 끝 · [문법] 닫는 태그 · [작성 이유] 여기부터 본문이에요 -->
 </head>
+<!-- [뜻/역할] 본문 시작 · [문법] class="sr" · [작성 이유] 일반 페이지용 기본 규칙(style.css:17~22)이 이 안에만 적용돼요 -->
 <body class="sr">
+<!-- [뜻/역할] 위쪽 메뉴가 들어갈 빈 자리 · [문법] id="nav" · [작성 이유] nav()가 진짜 메뉴로 통째로 바꿔요 (app.js:75) -->
 <div id="nav"></div>
 
+<!-- [뜻/역할] 왼쪽 폼·오른쪽 미리보기 2열 틀 · [문법] .wrap(가운데 정렬) + .reg(2열 그리드, style.css:224) · [작성 이유] 쓰는 즉시 결과를 옆에서 보게 해요 -->
 <div class="wrap reg" style="padding-bottom:110px">
+  <!-- [뜻/역할] 왼쪽 칸 시작 · [문법] 그리드의 첫째 자식 · [작성 이유] 제목과 폼을 한 칸으로 묶어요 -->
   <div>
+    <!-- [뜻/역할] 전시관으로 돌아가는 링크 · [문법] a.nav-link · [작성 이유] 쓰다가 그만둘 길을 줘요 -->
     <a class="nav-link" href="/works.html" style="padding-left:0">← 전시관</a>
+    <!-- [뜻/역할] 작은 라벨 "New exhibit" · [문법] .mono, id="kicker" · [작성 이유] 고치기 모드면 아래 코드가 "Edit"으로 바꿔요 -->
     <p class="mono" style="margin-top:20px" id="kicker">New exhibit</p>
+    <!-- [뜻/역할] 큰 제목 · [문법] clamp(28px, 3.2cqi, 42px)로 화면 폭 따라 크기 조절, id="head" · [작성 이유] 고치기 모드면 "작품을 고쳐 볼까요?"로 바꿔요 -->
     <h1 class="h2" style="font-size:clamp(28px,3.2cqi,42px)" id="head">내 작품을 <b>걸어 볼까요?</b></h1>
+    <!-- [뜻/역할] 안내 문장 · [문법] CSS 변수 var(mute 색) · [작성 이유] 부담을 줄이고 오른쪽 카드를 보라고 알려요 -->
     <p style="color:var(--mute);font-weight:300;margin:16px 0 36px">1분이면 끝나요. 오른쪽 카드가 입력하는 대로 바뀌어요.</p>
 
     <!-- [뜻/역할] 임시 저장된 글을 불러왔을 때 알려 주는 안내 줄(`#draft`)과 작품 입력 폼(`#form`)이에요. `novalidate`를 붙여 브라우저 기본 영어 말풍선 대신 우리의 친절한 한국어 안내(`bad()`)가 동작하게 해요. -->
     <div class="draft glass hide" id="draft" role="status" style="margin-bottom:22px"><span>임시 저장한 글을 불러왔어요.</span><button type="button" id="draftClear">지우기</button></div>
+    <!-- [보충] form을 열어요. novalidate는 브라우저 기본 검사를 꺼요 · 짝은 아래 /form -->
     <form class="form" id="form" novalidate>
+      <!-- [뜻/역할] 사진 고르기 영역 · [문법] label 안 input type="file", name="images", accept로 jpg·png·webp만, multiple로 여러 장 · [작성 이유] 라벨 어디를 눌러도 파일 창이 열리고 서버 허용 종류(projects.js:22)와 같아요 -->
       <label class="drop"><input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple><b>대표 사진 올리기</b><span id="photoHint">jpg·png·webp, 5장까지. 첫 장이 대표 사진이에요</span></label>
+      <!-- [뜻/역할] 작품 이름 칸(필수, 40자) · [문법] label for와 input id 짝, name="title"이라 form.title로 꺼내요 · [작성 이유] 서버 규칙 1~40자(projects.js:152)와 같아요 -->
       <div class="f"><label for="f-title">작품 이름 <span class="req">필수</span></label><input class="field-in" id="f-title" name="title" maxlength="40" placeholder="예: 급식 레이더"></div>
+      <!-- [뜻/역할] 한 줄 소개 칸(필수, 100자) · [문법] name="summary" · [작성 이유] 서버 규칙(projects.js:153)과 같아요 -->
       <div class="f"><label for="f-sum">한 줄 소개 <span class="req">필수</span></label><input class="field-in" id="f-sum" name="summary" maxlength="100" placeholder="무엇을 하는 작품인지 한 문장으로"></div>
+      <!-- [뜻/역할] 만든 사람 칸(필수, 30자) · [문법] name="maker" · [작성 이유] 서버는 30자 제한만 검사해요(projects.js:154) -->
       <div class="f"><label for="f-maker">만든 사람 <span class="req">필수</span></label><input class="field-in" id="f-maker" name="maker" maxlength="30" placeholder="예: 1학년 4반 홍길동"></div>
+      <!-- [뜻/역할] 체험 주소 칸(필수) · [문법] type="text" + inputmode="url"(폰 주소 키보드) · [작성 이유] 검사는 우리 isHttp()로 해요 (type="url"을 안 쓴 정확한 이유는 확인 필요) -->
       <div class="f"><label for="f-demo">체험 주소 <span class="req">필수</span></label><input class="field-in" id="f-demo" name="url" type="text" inputmode="url" placeholder="https://"></div>
+      <!-- [뜻/역할] 추천 대상 칸(선택, 50자) · [문법] name="target" · [작성 이유] 홍보 키트 문구와 작품 페이지에 쓰여요 -->
       <div class="f"><label for="f-target">이런 친구한테 추천</label><input class="field-in" id="f-target" name="target" maxlength="50" placeholder="예: 아침마다 급식표 찾는 친구"></div>
+      <!-- [뜻/역할] 만든 이야기(선택, 2000자) · [문법] textarea는 여러 줄 입력 · [작성 이유] 긴 설명용이고 작품 페이지에서 줄바꿈을 살려 보여 줘요 -->
       <div class="f"><label for="f-story">만든 이야기</label><textarea class="field-in" id="f-story" name="detail" maxlength="2000" placeholder="왜 만들었는지, 어떻게 쓰는지"></textarea></div>
+      <!-- [뜻/역할] 분야 칩이 들어갈 묶음 상자 · [문법] fieldset + legend(묶음 제목) · [작성 이유] drawCats()가 window.CATS로 칩을 그려 넣어요 -->
       <fieldset class="f tagbox" id="cats"><legend>분야</legend></fieldset>
+      <!-- [뜻/역할] 쓴 기술 칸(쉼표 구분) · [문법] name="tags" · [작성 이유] 서버가 쉼표로 쪼개 최대 8개만 남겨요(projects.js:159) -->
       <div class="f"><label for="f-tags">쓴 기술 (쉼표로 구분)</label><input class="field-in" id="f-tags" name="tags" placeholder="예: HTML, CSS, JavaScript"></div>
+      <!-- [뜻/역할] GitHub 주소 칸(선택) · [문법] type="text" + inputmode="url" · [작성 이유] 적었다면 제출 때 주소 모양을 검사해요 -->
       <div class="f"><label for="f-gh">GitHub 주소</label><input class="field-in" id="f-gh" name="github" type="text" inputmode="url" placeholder="https://github.com/"></div>
+      <!-- [뜻/역할] "함께 만든 친구" 영역과 라벨(이 div는 55줄 끝에서 닫혀요) · [문법] label for="f-mem" · [작성 이유] 팀원도 각자 프로필에 작품이 보여요 -->
       <div class="f"><label for="f-mem">함께 만든 친구 (5명까지)</label>
+        <!-- [뜻/역할] 고른 팀원 칩 자리 · [문법] id="mates" · [작성 이유] drawMates()가 채워요 -->
         <div class="tagbox" id="mates" style="margin-bottom:10px"></div>
+        <!-- [뜻/역할] 팀원 닉네임 검색칸 · [문법] autocomplete="off", name 속성이 없어요 · [작성 이유] name이 없어서 FormData와 임시 저장에 섞이지 않아요 -->
         <input class="field-in" id="f-mem" autocomplete="off" placeholder="닉네임으로 찾기">
+        <!-- [뜻/역할] 검색 결과 칩 자리 + 52줄 div 닫기 · [문법] aria-live="polite"는 내용이 바뀌면 낭독기가 읽어 줌 · [작성 이유] 화면을 못 봐도 결과가 바뀐 걸 알아요 -->
         <div class="tagbox" id="found" style="margin-top:10px" aria-live="polite"></div></div>
+      <!-- [뜻/역할] 전시관 공개 체크박스(처음엔 체크) · [문법] type="checkbox", checked, name 없음 · [작성 이유] 체크를 풀면 FormData에서 아예 빠지니, 제출 때 '1'/'0'을 직접 넣어요 -->
       <div class="f"><label class="check"><input type="checkbox" id="pub" checked> 전시관에 공개하기</label></div>
+      <!-- [뜻/역할] 에러·진행 안내 줄 · [문법] role="status"는 바뀌면 낭독기가 읽음 · [작성 이유] bad()가 문구를 넣어요 -->
       <p class="form-msg" id="err" role="status"></p>
+      <!-- [뜻/역할] 버튼 두 개를 가로로 놓는 줄 · [문법] flex + flex-wrap · [작성 이유] 좁은 화면에서도 안 삐져나가요 -->
       <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <!-- [뜻/역할] 제출 버튼 "전시 시작하기" · [문법] type="submit"이라 누르면 form의 submit 이벤트 · [작성 이유] 고치기 모드면 "저장하기"로 바뀌어요 -->
         <button class="btn btn-hot" type="submit" id="submit">전시 시작하기 <span class="arr" aria-hidden="true">→</span></button>
+        <!-- [뜻/역할] 예시로 채우기 버튼 · [문법] type="button"이라 제출 안 함 · [작성 이유] 처음 쓰는 학생이 감을 잡게 해요 (고치기 모드에선 지워요) -->
         <button class="btn" type="button" id="fill">예시로 채우기</button>
+      <!-- [뜻/역할] 위에서 연 상자를 닫아요 · [문법] 닫는 태그 · [작성 이유] 짝이 맞아야 구조가 안 깨져요 -->
       </div>
+    <!-- [뜻/역할] 폼 끝 · [문법] 닫는 태그 · [작성 이유] form의 짝이에요 -->
     </form>
+  <!-- [뜻/역할] 위에서 연 상자를 닫아요 · [문법] 닫는 태그 · [작성 이유] 짝이 맞아야 구조가 안 깨져요 -->
   </div>
 
   <!-- [뜻/역할] 왼쪽 폼에 입력하는 내용을 실시간으로 반영해 보여 주는 오른쪽 미리보기 카드(`.prev`)예요. -->
+  <!-- [뜻/역할] 오른쪽 미리보기 칸 · [문법] .prev는 position:sticky(style.css:241) · [작성 이유] 아래로 스크롤해도 카드가 계속 보여요 -->
   <div class="prev">
+    <!-- [뜻/역할] 작은 라벨 · [문법] .mono · [작성 이유] 진짜 작품이 아니라 미리보기라고 알려요 -->
     <p class="mono">Preview · 미리보기</p>
+    <!-- [뜻/역할] 전시관 카드와 같은 모양의 카드 · [문법] article.card · [작성 이유] card()(app.js:128)와 같은 클래스라 실제 모습 그대로 보여요 -->
     <article class="card">
+      <!-- [뜻/역할] 카드 사진 자리(처음엔 기본 사진) · [문법] id="pvImg" · [작성 이유] 사진을 고르면 바뀌어요 -->
       <div class="card-img"><img id="pvImg" src="/img/hero.jpg" alt="미리보기 사진"></div>
+      <!-- [뜻/역할] 분야 배지(#pvTag)와 New 배지 · [문법] .pill 알약 모양 · [작성 이유] 진짜 카드처럼 첫 분야를 보여 줘요 -->
       <div class="card-top"><span class="pill glass mono" id="pvTag">작품</span><span class="pill glass mono" style="color:var(--ink)">New</span></div>
+      <!-- [뜻/역할] 카드 아래 유리 띠 · [문법] .card-bar.glass · [작성 이유] 진짜 카드 구조와 맞춰요 -->
       <div class="card-bar glass">
+        <!-- [뜻/역할] 제목·소개·만든 사람 자리 · [문법] id="pvTitle", "pvSum", "pvMaker" · [작성 이유] preview()가 폼 값으로 바꿔요 -->
         <div class="card-t"><h3 id="pvTitle">작품 이름</h3><p id="pvSum">한 줄 소개가 여기에 보여요</p><p class="mono">▶ 바로 해 보기 · <span id="pvMaker">만든 사람</span></p></div>
+        <!-- [뜻/역할] 응원 숫자 모양 장식(0) · [문법] svg path로 삼각형, aria-hidden · [작성 이유] 미리보기에선 누르면 안 되니 button 대신 span이에요 -->
         <span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2.5 L14.5 11.5 H1.5 Z"></path></svg><b>0</b></span>
+      <!-- [뜻/역할] 위에서 연 상자를 닫아요 · [문법] 닫는 태그 · [작성 이유] 짝이 맞아야 구조가 안 깨져요 -->
       </div>
+    <!-- [뜻/역할] 카드 끝 · [문법] 닫는 태그 · [작성 이유] article의 짝이에요 -->
     </article>
+  <!-- [뜻/역할] 위에서 연 상자를 닫아요 · [문법] 닫는 태그 · [작성 이유] 짝이 맞아야 구조가 안 깨져요 -->
   </div>
+<!-- [뜻/역할] 위에서 연 상자를 닫아요 · [문법] 닫는 태그 · [작성 이유] 짝이 맞아야 구조가 안 깨져요 -->
 </div>
+<!-- [뜻/역할] 바닥글이 들어갈 빈 자리 · [문법] id="foot" · [작성 이유] nav()가 공통 바닥글로 바꿔요 (app.js:69) -->
 <div id="foot"></div>
 
+<!-- [뜻/역할] 분야 목록 window.CATS를 받아요 · [문법] 서버가 shared/categories.json으로 만들어 주는 JS (index.js:70) · [작성 이유] 화면 칩과 서버 허용 목록이 같은 원본을 써요 -->
 <script src="/shared/categories.js"></script>
+<!-- [뜻/역할] 공통 도구 상자 app.js를 불러와요 · [문법] script src · [작성 이유] 아래 코드가 $, api, esc, nav, toast 등을 쓰니 먼저 불러야 해요 -->
 <script src="/js/app.js"></script>
+<!-- [뜻/역할] 이 페이지 전용 자바스크립트 시작 · [문법] src 없는 script · [작성 이유] 이 페이지에서만 쓰는 코드예요 -->
 <script>
 // [뜻/역할] 주소에 `id`가 있으면 '기존 작품 고치기 모드', 없으면 '새 작품 걸기 모드'로 동작해요.
 // - `picked`: 선택한 분야(`Set`), `oldImg`/`blobUrl`: 대표 사진 미리보기 주소, `mates`: 선택한 팀원(`회원번호 → 닉네임` `Map`).
 const id = param('id'), form = $('#form');
+// [뜻/역할] 고른 분야 모음 · [문법] new Set()은 중복 없는 모음, 넣은 순서 기억 · [작성 이유] 같은 분야가 두 번 들어가지 않고 첫 분야를 알 수 있어요
 const picked = new Set();
+// [뜻/역할] 기존 사진 주소와 새로 고른 사진 임시 주소 · [문법] let, 처음엔 null · [작성 이유] 미리보기 우선순위(새 사진 → 기존 → 기본)에 둘 다 필요해요
 let oldImg = null, blobUrl = null;
+// [뜻/역할] 고른 팀원 회원번호 → 닉네임 모음 · [문법] new Map() · [작성 이유] 서버엔 번호만, 화면엔 닉네임을 보여 줘요
 const mates = new Map();
+// [뜻/역할] 로그인한 내 정보 칸 · [문법] let, 시작 함수에서 채움 · [작성 이유] 팀원 검색에서 나 자신을 빼려고요
 let me = null;
 
 // [뜻/역할] 분야 칩 버튼들을 그리고 클릭할 때마다 선택(`picked`) 상태를 토글해요.
 function drawCats() {
+  // [뜻/역할] #cats 안을 "제목 + 분야마다 버튼"으로 바꿔요 · [문법] 글자 + CATS.map(…) · [작성 이유] innerHTML로 바꾸면 legend가 사라져서 앞에 다시 붙여요
   $('#cats').innerHTML = '<legend>분야</legend>' + CATS.map((c) =>
+    // [뜻/역할] 분야 하나를 칩 버튼으로, 전부 이어 붙이기 · [문법] data-cat, aria-pressed=picked.has(c), .join('') · [작성 이유] CATS는 서버 고정 목록이라 esc 없이 넣고, type="button"이라 폼 제출 안 돼요
     `<button type="button" class="chip" data-cat="${c}" aria-pressed="${picked.has(c)}">${c}</button>`).join('');
+// [뜻/역할] 위 블록(함수·if)을 닫아요 · [문법] 닫는 중괄호 · [작성 이유] 괄호 짝이 맞아야 문법 에러가 안 나요
 }
+// [뜻/역할] 분야 상자에 클릭 처리기를 한 번만 달아요 · [문법] onclick, 이벤트 위임 · [작성 이유] 칩은 다시 그려져서 부모에 다는 게 간단해요
 $('#cats').onclick = (e) => {
+  // [뜻/역할] 눌린 칩을 찾고 아니면 끝 · [문법] e.target.closest('[data-cat]') · [작성 이유] legend나 빈칸 클릭은 무시해요
   const b = e.target.closest('[data-cat]'); if (!b) return;
+  // [뜻/역할] 골랐으면 빼고 안 골랐으면 넣기(토글) · [문법] 삼항 연산자로 동작 고르기 · [작성 이유] if/else 네 줄을 한 줄로 줄였어요
   picked.has(b.dataset.cat) ? picked.delete(b.dataset.cat) : picked.add(b.dataset.cat);
+  // [뜻/역할] 칩·미리보기 다시 그리고 임시 저장 예약 · [문법] 함수 세 개 호출 · [작성 이유] 칩 클릭은 input 이벤트가 안 일어나서 직접 불러요
   drawCats(); preview(); saveDraft();
+// [뜻/역할] 위 함수(이벤트 처리기)를 닫아요 · [문법] 닫는 중괄호 + 문장 끝 ; · [작성 이유] 괄호 짝 맞추기
 };
 
 // [뜻/역할] 왼쪽 폼에 입력된 제목·소개·만든 사람·첫 번째 분야를 오른쪽 미리보기 카드에 즉시 반영해요.
 function preview() {
+  // [뜻/역할] 카드 제목 = 작품 이름 칸 값(비면 안내 글자) · [문법] form.title은 name="title" 칸, || 기본값, textContent · [작성 이유] textContent는 글자로만 넣어서 태그가 실행되지 않아 안전해요
   $('#pvTitle').textContent = form.title.value.trim() || '작품 이름';
+  // [뜻/역할] 카드 소개 = 한 줄 소개 값 · [문법] form.summary · [작성 이유] 위와 같아요
   $('#pvSum').textContent = form.summary.value.trim() || '한 줄 소개가 여기에 보여요';
+  // [뜻/역할] 카드 만든 사람 = 만든 사람 값 · [문법] form.maker · [작성 이유] 위와 같아요
   $('#pvMaker').textContent = form.maker.value.trim() || '만든 사람';
+  // [뜻/역할] 카드 배지 = 처음 고른 분야(없으면 "작품") · [문법] [...picked][0] · [작성 이유] 진짜 카드도 첫 분야를 보여 줘요(app.js:131)
   $('#pvTag').textContent = [...picked][0] || '작품';
+// [뜻/역할] 위 블록(함수·if)을 닫아요 · [문법] 닫는 중괄호 · [작성 이유] 괄호 짝이 맞아야 문법 에러가 안 나요
 }
+// [뜻/역할] 폼 안 어느 칸이든 글자가 바뀌면 preview() 실행 · [문법] input 이벤트는 부모 form까지 올라와요(버블링) · [작성 이유] 실시간 미리보기의 핵심 줄이에요
 form.addEventListener('input', preview);
 
 // ── 1. 함께 만든 친구(팀원): 닉네임으로 검색해 칩으로 추가·삭제 ───────────
 // [뜻/역할] 현재 선택된 팀원 목록(`mates`)을 `닉네임 ✕` 모양의 칩 버튼으로 그려요.
 function drawMates() {
+  // [뜻/역할] #mates 안을 팀원마다 칩 하나로 · [문법] [...mates]는 Map을 [번호, 닉네임] 배열로, ([uid, nick])는 구조 분해 · [작성 이유] Map엔 map 함수가 없어 배열로 펼쳐요
   $('#mates').innerHTML = [...mates].map(([uid, nick]) =>
+    // [뜻/역할] "닉네임 ✕" 칩 버튼 · [문법] data-rm=번호, aria-label="○○ 빼기", esc(nick) · [작성 이유] 닉네임은 남이 정한 글자라 esc로 XSS를 막아요
     `<button type="button" class="chip" data-rm="${uid}" aria-pressed="true" aria-label="${esc(nick)} 빼기">${esc(nick)} ✕</button>`).join('');
+// [뜻/역할] 위 블록(함수·if)을 닫아요 · [문법] 닫는 중괄호 · [작성 이유] 괄호 짝이 맞아야 문법 에러가 안 나요
 }
 // [뜻/역할] 팀원 검색칸(`#f-mem`)에 글자를 치면 0.25초 디바운스 후 `/api/users?q=`를 호출해 나 자신과 이미 추가된 친구를 뺀 검색 결과를 보여 줘요.
+// [뜻/역할] 검색 예약 타이머 번호 · [문법] let · [작성 이유] 이전 예약을 취소하려고요(디바운스)
 let mt;
+// [뜻/역할] 검색칸 글자가 바뀔 때마다 실행 · [문법] oninput · [작성 이유] 치면서 결과를 보여 줘요
 $('#f-mem').oninput = (e) => {
+  // [뜻/역할] 이전 검색 예약 취소 · [문법] clearTimeout · [작성 이유] 마지막 글자 기준으로만 검색해요
   clearTimeout(mt);
+  // [뜻/역할] 앞뒤 공백 뺀 검색어 · [문법] e.target.value.trim() · [작성 이유] 공백만 친 건 빈 검색으로 봐요
   const q = e.target.value.trim();
+  // [뜻/역할] 검색어가 비면 결과를 비우고 끝 · [문법] return (대입) · [작성 이유] 빈 검색은 서버가 400으로 거절해요(auth.js:134)
   if (!q) return ($('#found').innerHTML = '');
+  // [뜻/역할] 0.25초 뒤 검색 예약 · [문법] setTimeout(async 함수, 250) · [작성 이유] 손이 멈춘 뒤 한 번만 물어요
   mt = setTimeout(async () => {
+    // [뜻/역할] 닉네임 검색 후 나 자신과 이미 고른 친구를 빼요 · [문법] encodeURIComponent, .catch(() => [])로 실패 시 빈 배열, .filter · [작성 이유] 서버(auth.js:132)는 최대 10명 번호·닉네임만 줘요
     const rows = (await api('/api/users?q=' + encodeURIComponent(q)).catch(() => [])).filter((u) => u.id !== me.id && !mates.has(u.id));
+    // [뜻/역할] 결과가 있으면 "+ 닉네임" 칩들 · [문법] data-add=번호, data-nick=esc(닉네임) · [작성 이유] 누를 때 서버에 다시 묻지 않고 버튼에서 꺼내요
     $('#found').innerHTML = rows.length ? rows.map((u) => `<button type="button" class="chip" data-add="${u.id}" data-nick="${esc(u.nickname)}">+ ${esc(u.nickname)}</button>`).join('')
+      // [뜻/역할] 없으면 "찾는 친구가 없어요" · [문법] 삼항의 : 뒤 · [작성 이유] 고장 난 게 아니라고 알려요
       : '<span style="color:var(--dim);font-size:13.5px">찾는 친구가 없어요</span>';
+  // [뜻/역할] 예약 함수 닫기, 대기 250ms · [문법] setTimeout 두 번째 인자 · [작성 이유] 전시관 검색(app.js:172)과 같은 값이에요
   }, 250);
+// [뜻/역할] 위 함수(이벤트 처리기)를 닫아요 · [문법] 닫는 중괄호 + 문장 끝 ; · [작성 이유] 괄호 짝 맞추기
 };
 // [뜻/역할] 팀원 검색칸에서 엔터를 쳤을 때 전체 작품 폼이 실수로 제출되지 않게 막아요.
+// [뜻/역할] 검색칸에서 엔터를 누르면 폼 제출을 막아요 · [문법] e.key === 'Enter', preventDefault() · [작성 이유] 반쯤 쓴 작품이 올라가는 사고를 막아요
 $('#f-mem').onkeydown = (e) => { if (e.key === 'Enter') e.preventDefault(); };
+// [뜻/역할] 검색 결과 상자에 클릭 처리기 · [문법] 이벤트 위임 · [작성 이유] 결과는 매번 새로 그려져요
 $('#found').onclick = (e) => {
+  // [뜻/역할] 눌린 "+ 닉네임" 칩을 찾고 아니면 끝 · [문법] closest('[data-add]') · [작성 이유] 다른 클릭 무시
   const b = e.target.closest('[data-add]'); if (!b) return;
+  // [뜻/역할] 이미 5명이면 알림만 · [문법] mates.size, return toast() · [작성 이유] 서버도 5명까지만 받아요(projects.js:172)
   if (mates.size >= 5) return toast('함께 만든 친구는 5명까지예요');
+  // [뜻/역할] 고른 친구를 번호 → 닉네임으로 추가 · [문법] dataset 값은 글자라 Number()로 숫자로 · [작성 이유] Map은 3과 '3'을 다른 키로 봐서 숫자로 맞춰야 중복 검사가 돼요
   mates.set(Number(b.dataset.add), b.dataset.nick);
+  // [뜻/역할] 누른 결과 칩을 지우고 팀원 칩 다시 그리기 · [문법] remove() · [작성 이유] 같은 친구를 또 누르지 않게 해요
   b.remove(); drawMates();
+// [뜻/역할] 위 함수(이벤트 처리기)를 닫아요 · [문법] 닫는 중괄호 + 문장 끝 ; · [작성 이유] 괄호 짝 맞추기
 };
+// [뜻/역할] 고른 팀원 상자에 클릭 처리기 · [문법] 이벤트 위임 · [작성 이유] 칩마다 달 필요가 없어요
 $('#mates').onclick = (e) => {
+  // [뜻/역할] 눌린 "✕" 칩을 찾고 아니면 끝 · [문법] closest('[data-rm]') · [작성 이유] 다른 클릭 무시
   const b = e.target.closest('[data-rm]'); if (!b) return;
+  // [뜻/역할] 그 친구를 빼고 다시 그리기 · [문법] Map.delete(Number(…)) · [작성 이유] 숫자 키로 맞춰야 지워져요
   mates.delete(Number(b.dataset.rm)); drawMates();
+// [뜻/역할] 위 함수(이벤트 처리기)를 닫아요 · [문법] 닫는 중괄호 + 문장 끝 ; · [작성 이유] 괄호 짝 맞추기
 };
 
 // ── 2. 자동 임시 저장 (localStorage `part-draft:new` 또는 `part-draft:번호`) ──
 // [뜻/역할] 글자 입력칸 8개와 선택한 분야(`cats`)를 입력이 멈춘 뒤 0.5초마다 브라우저 `localStorage`에 저장해요.
 // [작성 이유] 열심히 쓴 작품 소개글이 실수로 뒤로 가기나 새로고침을 눌렀을 때 날아가지 않게 보호하기 위해서예요.
 const DRAFT = 'part-draft:' + (id || 'new');
+// [뜻/역할] 임시 저장할 글자 칸 8개 이름 · [문법] 글자 배열 · [작성 이유] 사진은 글자로 저장할 수 없어 빠지고, 저장·불러오기가 같은 목록을 써요
 const TEXTS = ['title', 'summary', 'maker', 'url', 'target', 'detail', 'tags', 'github'];
+// [뜻/역할] 저장 예약 타이머 번호 · [문법] let · [작성 이유] 디바운스용이에요
 let dt;
+// [뜻/역할] 임시 저장을 예약하는 함수 · [문법] function · [작성 이유] 입력·칩·예시 채우기에서 함께 써요
 function saveDraft() {
+  // [뜻/역할] 이전 저장 예약 취소 · [문법] clearTimeout · [작성 이유] 멈췄을 때 한 번만 저장해요
   clearTimeout(dt);
+  // [뜻/역할] 0.5초 뒤 저장 예약 · [문법] setTimeout(…, 500) · [작성 이유] 글자마다 저장할 필요가 없어요
   dt = setTimeout(() => {
+    // [뜻/역할] 8칸 값을 { title: …, … } 객체로 · [문법] TEXTS.map으로 [이름, 값] 짝 → Object.fromEntries · [작성 이유] 칸 이름을 하나하나 안 적어도 돼요
     const d = Object.fromEntries(TEXTS.map((k) => [k, form[k].value]));
+    // [뜻/역할] 고른 분야도 배열로 담아요 · [문법] [...picked] · [작성 이유] JSON은 Set을 {}로 바꿔 내용을 잃어요
     d.cats = [...picked];
+    // [뜻/역할] JSON 글자로 바꿔 저장, 실패해도 조용히 · [문법] JSON.stringify, setItem, catch {} · [작성 이유] 시크릿 모드 등에서 실패해도 글쓰기를 방해하면 안 돼요
     try { localStorage.setItem(DRAFT, JSON.stringify(d)); } catch {}
+  // [뜻/역할] 예약 함수 닫기, 대기 500ms · [문법] setTimeout 두 번째 인자 · [작성 이유] 쓰는 흐름을 방해하지 않을 만큼 짧아요
   }, 500);
+// [뜻/역할] 위 블록(함수·if)을 닫아요 · [문법] 닫는 중괄호 · [작성 이유] 괄호 짝이 맞아야 문법 에러가 안 나요
 }
+// [뜻/역할] 저장 예약 취소 후 임시 글 삭제 · [문법] removeItem · [작성 이유] 예약을 먼저 취소해야 지운 뒤 0.5초 만에 다시 저장되는 일을 막아요
 const dropDraft = () => { clearTimeout(dt); try { localStorage.removeItem(DRAFT); } catch {} };
+// [뜻/역할] 임시 글을 폼에 다시 채우는 함수 · [문법] function · [작성 이유] 시작 함수에서 불러요
 function loadDraft() {
+  // [뜻/역할] 불러온 값을 담을 변수 · [문법] let d = null · [작성 이유] try 안에서 넣고 밖에서 쓰려고요
   let d = null;
+  // [뜻/역할] 저장소에서 꺼내 객체로 되돌려요 · [문법] getItem은 없으면 null, JSON.parse(null)도 null, 깨진 글자는 catch가 삼켜요 · [작성 이유] 저장소가 막혀도 페이지는 열려야 해요
   try { d = JSON.parse(localStorage.getItem(DRAFT)); } catch {}
+  // [뜻/역할] 임시 글이 없으면 끝 · [문법] !d · [작성 이유] 없는 걸 채우다 에러 나지 않게 해요
   if (!d) return;
+  // [뜻/역할] 저장된 값이 글자일 때만 칸에 넣어요 · [문법] typeof … === 'string' · [작성 이유] 이상한 값이 칸을 망가뜨리지 않게 해요
   TEXTS.forEach((k) => { if (typeof d[k] === 'string') form[k].value = d[k]; });
+  // [뜻/역할] 저장된 분야 중 지금 목록에 있는 것만 다시 선택 · [문법] Array.isArray, clear, filter(CATS.includes) · [작성 이유] 없어진 분야가 유령처럼 남지 않게 해요
   if (Array.isArray(d.cats)) { picked.clear(); d.cats.filter((c) => CATS.includes(c)).forEach((c) => picked.add(c)); }
+  // [뜻/역할] "임시 저장한 글을 불러왔어요" 안내를 보여요 · [문법] classList.remove('hide') · [작성 이유] 내가 안 쓴 글이 왜 있는지 놀라지 않게 알려요
   $('#draft').classList.remove('hide');
+// [뜻/역할] 위 블록(함수·if)을 닫아요 · [문법] 닫는 중괄호 · [작성 이유] 괄호 짝이 맞아야 문법 에러가 안 나요
 }
+// [뜻/역할] name 있는 칸에서 입력이 일어나면 저장 예약 · [문법] e.target.name 검사 · [작성 이유] name 없는 팀원 검색칸 글자는 저장하지 않아요
 form.addEventListener('input', (e) => { if (e.target.name) saveDraft(); });
+// [뜻/역할] "지우기"를 누르면 임시 글 삭제 후 새로 고침 · [문법] location.reload() · [작성 이유] 처음 상태로 깔끔하게 돌아가요
 $('#draftClear').onclick = () => { dropDraft(); location.reload(); };
 
 // ── 3. 사진 미리보기 및 클라이언트 리사이즈·압축 (`shrink`) ──────────────────
 // [뜻/역할] 파일 선택창에서 사진을 고르면 첫 번째 사진을 `URL.createObjectURL`로 만들어 오른쪽 미리보기 카드(`#pvImg`)에 즉시 보여 줘요.
 // [작성 이유] 서버에 실제로 올리기 전에도 내 사진이 카드에서 어떻게 보일지 바로 확인할 수 있고, 이전 임시 URL은 `revokeObjectURL`로 해제해 브라우저 메모리를 아껴요.
 form.images.onchange = () => {
+  // [뜻/역할] 고른 파일들을 배열로 · [문법] FileList를 [...]로 펼치기 · [작성 이유] files[0], length를 편하게 쓰려고요
   const files = [...form.images.files];
+  // [뜻/역할] 전에 만든 임시 사진 주소를 버려요 · [문법] URL.revokeObjectURL · [작성 이유] 안 버리면 메모리에 사진이 계속 남아요
   if (blobUrl) URL.revokeObjectURL(blobUrl);
+  // [뜻/역할] 첫 사진을 가리키는 임시 주소(blob:) 만들기 · [문법] URL.createObjectURL · [작성 이유] 서버에 올리기 전에 img에 바로 넣을 수 있어요
   blobUrl = files[0] ? URL.createObjectURL(files[0]) : null;
+  // [뜻/역할] 미리보기 사진 = 새 사진 → 기존 사진 → 기본 사진 순 · [문법] A || B || C · [작성 이유] 고르기를 취소하면 자연스럽게 되돌아가요
   $('#pvImg').src = blobUrl || oldImg || FALLBACK_IMG;
+  // [뜻/역할] 사진 안내 글자 바꾸기 시작(장수가 있으면 다음 줄, 없으면 178줄) · [문법] 삼항을 세 줄로 나눔 · [작성 이유] 읽기 쉽게 줄을 나눴어요
   $('#photoHint').textContent = files.length
+    // [뜻/역할] "N장 골랐어요" + 5장 초과 경고 + 고치기 모드면 기존 사진이 바뀐다는 안내 · [문법] 템플릿 안 삼항 두 개 · [작성 이유] 새 사진을 올리면 서버가 기존 사진을 모두 바꿔요(projects.js:230)
     ? `${files.length}장 골랐어요${files.length > 5 ? ' — 5장까지만 올릴 수 있어요' : ''}${id ? ' (저장하면 기존 사진이 바뀌어요)' : ''}`
+    // [뜻/역할] 고른 게 없으면 원래 안내 문구 · [문법] 삼항의 : 뒤 · [작성 이유] 처음 문구와 똑같이 맞춰요
     : 'jpg·png·webp, 5장까지. 첫 장이 대표 사진이에요';
+// [뜻/역할] 위 함수(이벤트 처리기)를 닫아요 · [문법] 닫는 중괄호 + 문장 끝 ; · [작성 이유] 괄호 짝 맞추기
 };
 
 // [뜻/역할] '예시로 채우기' 버튼(`#fill`)을 누르면 처음 써 보는 학생도 감을 잡을 수 있게 샘플 텍스트를 자동으로 채워 줘요.
 $('#fill').onclick = () => {
+  // [뜻/역할] 예시 작품 이름 · [문법] .value = 글자 · [작성 이유] 이 서비스 자체를 예시로 써요
   form.title.value = 'PART';
+  // [뜻/역할] 예시 한 줄 소개 · [문법] .value · [작성 이유] 한 문장 소개의 좋은 예예요
   form.summary.value = '프로젝트를 작품처럼 거는 학생 전시관';
+  // [뜻/역할] 만든 사람은 비었을 때만 예시 이름 · [문법] A || B · [작성 이유] 미리 넣어 둔 내 닉네임을 덮지 않으려고요
   form.maker.value = form.maker.value || '1학년 4반 홍길동';
+  // [뜻/역할] 예시 체험 주소 · [문법] .value · [작성 이유] https로 시작하는 올바른 모양을 보여 줘요
   form.url.value = 'https://example.com/part';
+  // [뜻/역할] 예시 추천 대상 · [문법] .value · [작성 이유] 칸의 쓰임새를 보여 줘요
   form.target.value = '작품을 만들었는데 보여 줄 데가 없는 친구';
+  // [뜻/역할] 예시 만든 이야기 · [문법] .value · [작성 이유] 왜 만들었는지 쓰는 법을 보여 줘요
   form.detail.value = '친구가 보낸 작품 링크를 열어 보지 않게 되는 게 아쉬워서, 카드처럼 걸어 두는 전시관을 만들었어요.';
+  // [뜻/역할] 예시 기술 · [문법] .value · [작성 이유] 쉼표로 구분하는 형식을 보여 줘요
   form.tags.value = 'HTML, CSS, JavaScript';
+  // [뜻/역할] 분야를 웹사이트·학교생활로 · [문법] Set clear/add · [작성 이유] 여러 개 고를 수 있다는 걸 보여 줘요
   picked.clear(); picked.add('웹사이트'); picked.add('학교생활');
+  // [뜻/역할] 칩·미리보기 다시 그리고 저장 예약 · [문법] 함수 호출 · [작성 이유] 코드로 value를 바꾸면 input 이벤트가 안 일어나서 직접 불러요
   drawCats(); preview(); saveDraft();
+// [뜻/역할] 위 함수(이벤트 처리기)를 닫아요 · [문법] 닫는 중괄호 + 문장 끝 ; · [작성 이유] 괄호 짝 맞추기
 };
 
 // [뜻/역할] 필수 입력칸이 비었거나 형식이 틀렸을 때 해당 칸에 빨간 테두리(`.bad`)와 포커스를 주고 안내 문구(`#err`)를 띄워요.
 function bad(input, msg) {
+  // [뜻/역할] 전에 빨갛게 표시한 칸들을 모두 원래대로 · [문법] $$(선택자, 범위) (app.js:15) · [작성 이유] 고친 칸이 계속 빨가면 헷갈려요
   $$('.bad', form).forEach((el) => el.classList.remove('bad'));
+  // [뜻/역할] 문제 칸에 빨간 테두리와 커서 · [문법] .bad(style.css:231), focus() · [작성 이유] 어디를 고칠지 보이고 바로 칠 수 있어요
   if (input) { input.classList.add('bad'); input.focus(); }
+  // [뜻/역할] 문구가 있으면 "⚠ 문구", 없으면 비우기 · [문법] 삼항, textContent · [작성 이유] bad(null, '')로 안내를 지우는 데도 써요
   $('#err').textContent = msg ? '⚠ ' + msg : '';
+// [뜻/역할] 위 블록(함수·if)을 닫아요 · [문법] 닫는 중괄호 · [작성 이유] 괄호 짝이 맞아야 문법 에러가 안 나요
 }
 
 // [뜻/역할] 고해상도 사진 파일을 받아 가로·세로 중 긴 쪽이 최대 `1600px` 이하가 되도록 줄이고, 품질 `82%`의 JPEG(`Blob`)로 압축해 돌려주는 함수예요.
@@ -204,72 +356,133 @@ function bad(input, msg) {
 // - 보이지 않는 `<canvas>`에 흰색 배경(`#fff`)을 칠한 뒤(투명 PNG가 검은 배경이 되는 것 방지) 줄인 크기로 그림을 그리고 `canvas.toBlob`으로 JPEG를 뽑아내요.
 // [작성 이유] 스마트폰 사진(5~10MB)을 그대로 올리면 업로드가 느리고 서버 제한(1.5MB)에 걸리므로, 화질은 선명하게 유지하면서 용량만 100~300KB 수준으로 똑똑하게 줄이기 위해서예요.
 async function shrink(file, max = 1600) {
+  // [뜻/역할] 사진 파일을 풀어 그림 데이터로 · [문법] createImageBitmap은 Promise라 await · [작성 이유] 망가진 사진이면 여기서 에러가 나고 제출 쪽 catch가 받아요
   const img = await createImageBitmap(file);
+  // [뜻/역할] 줄일 비율 = min(1, 1600 ÷ 긴 변) · [문법] Math.max, Math.min · [작성 이유] 가로·세로 사진 모두 맞추고, 작은 사진은 키우지 않아요
   const scale = Math.min(1, max / Math.max(img.width, img.height));
+  // [뜻/역할] 화면에 안 붙이는 도화지 만들기 · [문법] document.createElement('canvas') · [작성 이유] 사진을 작게 다시 그리려고요
   const canvas = document.createElement('canvas');
+  // [뜻/역할] 도화지 가로 = 줄인 크기 · [문법] Math.round 반올림 · [작성 이유] 픽셀 수는 정수여야 해요
   canvas.width = Math.round(img.width * scale);
+  // [뜻/역할] 도화지 세로 = 줄인 크기 · [문법] 같은 비율 · [작성 이유] 사진이 찌그러지지 않아요
   canvas.height = Math.round(img.height * scale);
+  // [뜻/역할] 그림 붓(2D 도구) 꺼내기 · [문법] getContext('2d') · [작성 이유] 칠하기·그리기 명령은 모두 이걸로 해요
   const ctx = canvas.getContext('2d');
+  // [뜻/역할] 칠할 색 = 흰색 · [문법] fillStyle · [작성 이유] 배경을 흰색으로 칠하려고요
   ctx.fillStyle = '#fff';
+  // [뜻/역할] 도화지 전체를 흰색으로 · [문법] fillRect(x, y, 가로, 세로) · [작성 이유] JPEG엔 투명이 없어 투명 PNG가 검게 되는 걸 막아요
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+  // [뜻/역할] 사진을 줄인 크기로 그려요 · [문법] drawImage(그림, x, y, 가로, 세로) · [작성 이유] 이 순간 실제로 줄어들어요
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  // [뜻/역할] 품질 82% JPEG 덩어리(Blob)로 뽑아 돌려줘요 · [문법] 콜백 방식 toBlob을 new Promise로 감싸 await 가능하게 · [작성 이유] 눈엔 거의 같고 용량은 크게 줄어요
   return new Promise((ok, fail) => canvas.toBlob((b) => (b ? ok(b) : fail(new Error('shrink'))), 'image/jpeg', 0.82));
+// [뜻/역할] 위 블록(함수·if)을 닫아요 · [문법] 닫는 중괄호 · [작성 이유] 괄호 짝이 맞아야 문법 에러가 안 나요
 }
+// [뜻/역할] http:// 또는 https://로 시작하고 공백 없는 주소인지 검사 · [문법] 정규식, s? 는 s가 있어도 없어도 됨, \/ 는 진짜 / · [작성 이유] javascript: 같은 위험한 주소를 막아요 (서버도 projects.js:157에서 검사)
 const isHttp = (u) => /^https?:\/\/\S+$/.test(u);
 
 // [뜻/역할] 폼 제출 시 필수값을 검사하고 사진을 `shrink()`로 줄여 `FormData`에 담은 뒤 서버에 등록(`POST`) 또는 수정(`PUT`) 요청을 보내요.
 form.onsubmit = async (e) => {
+  // [뜻/역할] 기본 제출(페이지 이동) 막기 · [문법] preventDefault() · [작성 이유] 쓰던 내용이 날아가지 않게 api()로 직접 보내요
   e.preventDefault();
+  // [뜻/역할] 작품 이름이 비면 표시하고 멈춰요 · [문법] return bad(칸, 문구) · [작성 이유] 필수값을 서버 전에 잡아요
   if (!form.title.value.trim()) return bad(form.title, '작품 이름을 적어 주세요.');
+  // [뜻/역할] 한 줄 소개가 비면 멈춰요 · [문법] 위와 같음 · [작성 이유] 필수값이에요
   if (!form.summary.value.trim()) return bad(form.summary, '한 줄 소개를 적어 주세요.');
+  // [뜻/역할] 만든 사람이 비면 멈춰요 · [문법] 위와 같음 · [작성 이유] 화면에선 필수로 받아요
   if (!form.maker.value.trim()) return bad(form.maker, '만든 사람을 적어 주세요.');
+  // [뜻/역할] 체험 주소가 웹 주소 모양이 아니면 멈춰요 · [문법] isHttp() · [작성 이유] 필수이고 링크로 쓰여요
   if (!isHttp(form.url.value.trim())) return bad(form.url, 'http:// 나 https:// 로 시작하는 주소를 넣어 주세요.');
+  // [뜻/역할] GitHub 주소를 적었는데 모양이 틀리면 멈춰요 · [문법] A && B는 A가 참일 때만 B 검사 · [작성 이유] 선택 칸이라 비워도 돼요
   if (form.github.value.trim() && !isHttp(form.github.value.trim())) return bad(form.github, 'GitHub 주소는 https:// 로 시작해야 해요.');
+  // [뜻/역할] 사진이 5장을 넘으면 멈춰요 · [문법] bad(null, 문구)로 문구만 · [작성 이유] 서버 제한 MAX_FILES=5(projects.js:23)와 같아요
   if (form.images.files.length > 5) return bad(null, '사진은 5장까지예요.');
+  // [뜻/역할] 검사 통과, 빨간 표시와 문구 지우기 · [문법] bad(null, '') · [작성 이유] 이전 실패 표시가 남지 않게 해요
   bad(null, '');
 
+  // [뜻/역할] 폼의 name 있는 칸들을 한 상자에 · [문법] new FormData(form) · [작성 이유] 파일+글자를 함께 보내려면 멀티파트가 필요해요
   const data = new FormData(form);
+  // [뜻/역할] 원본 사진들을 상자에서 빼요 · [문법] FormData.delete · [작성 이유] 줄인 사진으로 바꿔 넣으려고요 (원본은 서버 1.5MB 제한에 걸릴 수 있어요)
   data.delete('images');
+  // [뜻/역할] 제출 버튼 잠그기 · [문법] disabled = true · [작성 이유] 두 번 눌려 작품이 두 번 올라가는 걸 막아요
   $('#submit').disabled = true;
+  // [뜻/역할] 사진이 있으면 "사진을 줄이는 중…" · [문법] 삼항 · [작성 이유] 몇 초 걸려도 멈춘 게 아니라고 알려요
   $('#err').textContent = form.images.files.length ? '사진을 줄이는 중…' : '';
+  // [뜻/역할] 사진 줄이기 구간 시작 · [문법] try · [작성 이유] 망가진 사진 에러를 잡으려고요
   try {
+    // [뜻/역할] 사진을 한 장씩 줄여 images로 다시 넣어요 · [문법] for…of + await, append(이름, 파일, 파일이름) · [작성 이유] 서버(projects.js:30)가 images 여러 장을 받고 종류를 확인해요
     for (const f of form.images.files) data.append('images', await shrink(f), 'photo.jpg');
+  // [뜻/역할] 실패하면 잠금 풀고 안내 후 멈춤 · [문법] catch { } · [작성 이유] 잠금을 안 풀면 다시 시도할 수 없어요
   } catch { $('#submit').disabled = false; return bad(null, '사진을 읽지 못했어요. 다른 사진을 골라 주세요.'); }
+  // [뜻/역할] 두 주소를 공백 뺀 값으로 바꿔 넣기 · [문법] FormData.set · [작성 이유] 끝 공백 때문에 링크가 깨지는 걸 막아요
   for (const k of ['url', 'github']) data.set(k, form[k].value.trim());
+  // [뜻/역할] 고른 분야를 쉼표 글자로 · [문법] join(',') · [작성 이유] 서버가 쪼개서 허용 목록만 남겨요(projects.js:160)
   data.set('cats', [...picked].join(','));
+  // [뜻/역할] 공개 여부를 '1'/'0'으로 · [문법] checked ? '1' : '0' · [작성 이유] 체크 해제여도 값을 꼭 보내려고요 (서버는 '0'만 비공개)
   data.set('is_public', $('#pub').checked ? '1' : '0');
+  // [뜻/역할] 팀원 번호들만 쉼표로 · [문법] [...mates.keys()].join(',') · [작성 이유] 닉네임은 바뀔 수 있어 번호가 정확해요
   data.set('members', [...mates.keys()].join(','));
+  // [뜻/역할] 서버 요청 구간 시작 · [문법] try · [작성 이유] 서버 거절을 잡아 안내해요
   try {
+    // [뜻/역할] 고치기면 PUT /api/projects/번호, 새로 걸기면 POST /api/projects · [문법] 삼항 두 개, FormData면 api()가 Content-Type을 안 붙임(app.js:44) · [작성 이유] 한 화면·한 코드로 두 기능을 처리해요 (projects.js:201, :224)
     const r = await api(id ? '/api/projects/' + id : '/api/projects', id ? 'PUT' : 'POST', data);
+    // [뜻/역할] 성공했으니 임시 글 삭제 · [문법] dropDraft() · [작성 이유] 다음에 이미 올린 글이 다시 나오면 안 돼요
     dropDraft();
+    // [뜻/역할] 고쳤으면 작품 페이지로, 새로 걸었으면 홍보 키트로 이동 · [문법] location.href · [작성 이유] 새로 건 직후엔 알리기가 다음 할 일이에요
     location.href = id ? '/project.html?id=' + r.id : '/kit.html?id=' + r.id;
+  // [뜻/역할] 실패하면 서버 문구를 띄우고 잠금 풀기 · [문법] catch (err) · [작성 이유] 고쳐서 다시 보낼 수 있게 해요
   } catch (err) { bad(null, err.message); $('#submit').disabled = false; }
+// [뜻/역할] 위 함수(이벤트 처리기)를 닫아요 · [문법] 닫는 중괄호 + 문장 끝 ; · [작성 이유] 괄호 짝 맞추기
 };
 
 // [뜻/역할] 페이지 초기 실행 함수예요. 비로그인이면 로그인 화면으로 보내고, 수정 모드(`id` 있음)이면 기존 작품 정보를 불러와 칸을 채운 뒤 임시 저장본(`loadDraft()`)이 있으면 그 위에 덮어써 줘요.
 (async () => {
+  // [뜻/역할] 메뉴를 그리고 내 정보를 me에 · [문법] nav() (app.js:68), let me에 대입 · [작성 이유] 로그인한 사람만 작품을 걸 수 있어요
   me = await nav();
+  // [뜻/역할] 로그인 안 했으면 로그인 화면으로 · [문법] toLogin() (app.js:34) · [작성 이유] 로그인 뒤 ?next=로 이 페이지에 돌아와요
   if (!me) return toLogin();
+  // [뜻/역할] 분야 칩 처음 그리기 · [문법] drawCats() · [작성 이유] 두 모드 모두 필요해요
   drawCats();
+  // [뜻/역할] 새로 걸기 모드: 만든 사람에 내 닉네임 → 임시 글 불러오기 → 다시 그리기 → 끝 · [문법] 블록 안 문장 다섯 개 + return · [작성 이유] 혼자 만든 학생은 만든 사람을 안 고쳐도 돼요
   if (!id) { form.maker.value = me.nickname; loadDraft(); drawCats(); preview(); return; }
 
+  // [뜻/역할] 고치기 모드: 작품 정보를 받아요 · [문법] .catch(() => null) · [작성 이유] 없거나 볼 수 없는 작품이면 null로 처리해요 (projects.js:130)
   const p = await api('/api/projects/' + id).catch(() => null);
+  // [뜻/역할] 작품이 없거나 내 것이 아니면 홈으로 · [문법] p.mine(projects.js:91) · [작성 이유] 화면을 우회해도 서버 mine 검문소(projects.js:214)가 막아요
   if (!p || !p.mine) return (location.href = '/');
+  // [뜻/역할] 탭 제목 "작품 고치기 · PART" · [문법] document.title · [작성 이유] 모드를 탭에서도 알아요
   document.title = '작품 고치기 · PART';
+  // [뜻/역할] 라벨을 "Edit"으로 · [문법] textContent · [작성 이유] 모드에 맞는 라벨
   $('#kicker').textContent = 'Edit';
+  // [뜻/역할] 큰 제목을 "작품을 고쳐 볼까요?"로 · [문법] innerHTML(고정 글자라 안전) · [작성 이유] 모드에 맞는 제목
   $('#head').innerHTML = '작품을 <b>고쳐 볼까요?</b>';
+  // [뜻/역할] 제출 버튼을 "저장하기 →"로 · [문법] innerHTML(고정 글자) · [작성 이유] 이미 걸린 작품이라 "전시 시작"은 어색해요
   $('#submit').innerHTML = '저장하기 <span class="arr" aria-hidden="true">→</span>';
+  // [뜻/역할] 예시로 채우기 버튼 없애기 · [문법] remove() · [작성 이유] 진짜 내용을 예시로 덮는 사고를 막아요
   $('#fill').remove();
+  // [뜻/역할] 서버 값 7개를 같은 이름 칸에 채우기 · [문법] for…of, form[k], p[k] || '' · [작성 이유] null이 "null" 글자로 보이지 않게 빈 글자로 바꿔요
   for (const k of ['title', 'summary', 'maker', 'url', 'target', 'detail', 'github']) form[k].value = p[k] || '';
+  // [뜻/역할] 기술 태그 배열을 "HTML, CSS" 글자로 · [문법] join(', ') · [작성 이유] 서버는 태그를 배열로 줘요
   form.tags.value = p.tags.join(', ');
+  // [뜻/역할] 작품 분야를 선택 상태로 · [문법] Set.add · [작성 이유] 칩이 눌린 모양으로 보여요
   p.cats.forEach((c) => picked.add(c));
+  // [뜻/역할] 기존 팀원을 번호 → 닉네임으로 · [문법] Map.set · [작성 이유] 서버가 members로 팀원 표를 통째로 다시 써서(projects.js:182) 빠지면 안 돼요
   p.members.forEach((m) => mates.set(m.id, m.nickname));
+  // [뜻/역할] 공개 체크박스를 작품 상태에 맞추기 · [문법] !!값은 true/false로 바꾸는 관용구 · [작성 이유] DB의 1/0을 참/거짓으로 넣어요
   $('#pub').checked = !!p.is_public;
+  // [뜻/역할] 기존 대표 사진 주소 기억 · [문법] p.images[0] || null · [작성 이유] 새 사진을 취소하면 되돌아갈 사진이에요
   oldImg = p.images[0] || null;
+  // [뜻/역할] 미리보기 사진을 기존 사진으로 · [문법] || 기본 사진 · [작성 이유] 지금 걸린 모습 그대로 시작해요
   $('#pvImg').src = oldImg || FALLBACK_IMG;
+  // [뜻/역할] 고치던 임시 글이 있으면 서버 값 위에 덮어쓰기 · [문법] loadDraft() (키 part-draft:번호) · [작성 이유] 서버 값을 먼저 채운 뒤 불러와야 마지막으로 쓰던 내용이 남아요
   loadDraft();
+  // [뜻/역할] 칩·팀원 칩·미리보기 최종 그리기 · [문법] 함수 세 개 · [작성 이유] 코드로 값을 바꿔 input 이벤트가 안 일어났어요
   drawCats(); drawMates(); preview();
+// [뜻/역할] 시작 함수를 닫고 바로 실행해요 · [문법] 즉시 실행 함수(IIFE)의 끝, 마지막 ()가 실행 · [작성 이유] ()가 없으면 함수가 만들어지기만 하고 실행되지 않아요
 })();
+// [뜻/역할] 바로 아래 줄에서 전용 스크립트가 끝나요 · [문법] 스크립트 닫는 태그 · [작성 이유] 여기까지가 자바스크립트예요
 </script>
+<!-- [뜻/역할] 본문 끝 · [문법] 닫는 태그 · [작성 이유] body의 짝이에요 -->
 </body>
+<!-- [뜻/역할] 문서 끝 · [문법] 닫는 태그 · [작성 이유] html의 짝이에요 -->
 </html>

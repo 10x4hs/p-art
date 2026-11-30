@@ -26,12 +26,12 @@ const DAY = 24 * 60 * 60 * 1000, DAYS30 = 30 * DAY;
 // - `secure`: 실제 배포 환경(`https:`)에서는 암호화된 연결로만 쿠키를 보내고, 내 컴퓨터(`http://127.0.0.1`)에서는 테스트할 수 있게 자동으로 켜고 꺼요.
 // - `maxAge: DAYS30 / 1000`: 쿠키 수명은 초 단위이므로 밀리초를 1000으로 나눠 30일(2,592,000초)로 설정해요.
 const cookieOpts = (c) => ({
-  path: '/',
-  httpOnly: true,
-  sameSite: 'Lax',
-  secure: new URL(c.req.url).protocol === 'https:',
-  maxAge: DAYS30 / 1000,
-});
+  path: '/', // [뜻/역할] 사이트 모든 주소에 쿠키를 보내요 · [문법] 객체 칸 하나(이름: 값,) · [작성 이유] 안 정하면 쿠키를 심은 경로 아래에서만 보내질 수 있어요
+  httpOnly: true, // [뜻/역할] 자바스크립트가 이 쿠키를 못 읽게 해요 · [문법] true는 켜기 · [작성 이유] XSS가 생겨도 로그인 쿠키를 훔쳐 갈 수 없어요
+  sameSite: 'Lax', // [뜻/역할] 다른 사이트의 몰래 요청엔 쿠키를 안 실어요 · [문법] Strict/Lax/None 중 하나 · [작성 이유] CSRF를 막으면서 링크로 들어오는 건 허용해요
+  secure: new URL(c.req.url).protocol === 'https:', // [뜻/역할] https로 왔을 때만 Secure를 켜요 · [문법] new URL(주소).protocol은 https: 또는 http: · [작성 이유] 로컬 http에서 켜면 브라우저가 쿠키를 저장 안 해 시험을 못 해요
+  maxAge: DAYS30 / 1000, // [뜻/역할] 쿠키 수명 30일 · [문법] 쿠키 수명은 초 단위라 밀리초를 1000으로 나눠요 · [작성 이유] 서버 장부의 30일 만료와 맞춰요
+}); // [뜻/역할] 옵션 객체와 함수 끝 · [문법] }는 객체 끝, )는 감싼 괄호 끝 · [작성 이유] 괄호 짝 맞추기예요
 
 // [뜻/역할] 모든 `/api/*` 요청 맨 앞에서 실행되어, 쿠키의 `sid`로 로그인한 사용자를 찾아 `c.set('uid', 회원번호)`에 저장해 주는 미들웨어예요.
 // [문법] `(c, next)`를 받아 작업 후 `await next()`를 호출해 다음 라우트 핸들러로 순서를 넘겨요.
@@ -40,19 +40,29 @@ const cookieOpts = (c) => ({
 // - SQL의 `?` 자리에 `.bind(sid)`로 값을 넘겨 SQL 인젝션 공격을 원천 차단해요.
 // - 마지막으로 세션을 연장한 지 하루(`DAY`) 이상 지났을 때만 만료일을 다시 30일 뒤로 늘려 줘요(매 요청마다 DB UPDATE를 하면 느려지기 때문에 하루에 한 번만 갱신해요).
 export async function loadSession(c, next) {
+  // [뜻/역할] 브라우저가 보낸 쿠키 중 sid 값을 꺼내요. 없으면 undefined예요. · [문법] `getCookie(요청가방, 이름)`이에요. · [작성 이유] 이 번호로 장부(sessions 표)에서 누구인지 찾아요.
   const sid = getCookie(c, 'sid');
+  // [뜻/역할] 일단 "비로그인"으로 기록해 둬요. · [문법] `c.set(이름, 값)`은 요청 가방에 값 넣기, null은 일부러 비워 둔 값이에요. · [작성 이유] 아래 검사를 통과 못 하면 null이 그대로 남아, 뒤 코드는 늘 "번호 아니면 null"만 보면 돼요.
   c.set('uid', null);
+  // [뜻/역할] sid가 있을 때만 sessions 표에서 uid와 expires를 꺼내요. · [문법] `sid && (…)`는 sid가 비어 있으면 오른쪽을 실행조차 안 해요(단락 평가). · [작성 이유] 쿠키 없는 손님까지 DB를 조회하면 낭비예요. ?와 bind로 SQL 인젝션도 막아요.
   const row = sid && (await c.env.DB.prepare('SELECT uid, expires FROM sessions WHERE sid = ?').bind(sid).first());
+  // [뜻/역할] 장부 줄이 있고 아직 만료 전일 때만 안쪽을 실행해요. · [문법] `A && B`는 둘 다 참이어야 참, `Date.now()`는 지금 시각(밀리초)이에요. · [작성 이유] 만료된 출입증은 무시해요. 청소는 다음 로그인 때 startSession이 해요.
   if (row && row.expires > Date.now()) {
+    // [뜻/역할] "이 요청은 회원 row.uid번이 보냈어요"라고 기록해요. · [문법] c.set(이름, 값)이에요. · [작성 이유] 뒤의 모든 API가 c.get('uid')로 꺼내 써요.
     c.set('uid', row.uid);
+    // [뜻/역할] 지금 세션 번호도 기록해 둬요. · [문법] c.set(이름, 값)이에요. · [작성 이유] 로그아웃(endSession) 때 어느 장부 줄을 지울지 알아야 해요.
     c.set('sid', sid);
+    // [뜻/역할] 남은 기간이 29일보다 적으면(마지막 연장 뒤 하루가 지났으면) 기간을 늘려요. · [문법] expires - 지금 = 남은 밀리초, DAYS30 - DAY = 29일이에요. · [작성 이유] 자주 오는 사람은 로그인이 계속 유지되게 하되, DB 쓰기는 하루 한 번만 해서 느려지지 않게 해요.
     if (row.expires - Date.now() < DAYS30 - DAY) {
+      // [뜻/역할] 장부의 만료 시각을 지금부터 30일 뒤로 고쳐 써요. · [문법] `UPDATE 표 SET 칸 = ? WHERE 조건`, ?가 두 개라 bind에도 값 두 개를 순서대로 줘요. · [작성 이유] 서버 장부를 늘려야 실제로 30일 더 유효해져요.
       await c.env.DB.prepare('UPDATE sessions SET expires = ? WHERE sid = ?').bind(Date.now() + DAYS30, sid).run();
+      // [뜻/역할] 같은 sid 쿠키를 다시 심어 브라우저 쪽 수명도 30일로 맞춰요. · [문법] `setCookie(요청가방, 이름, 값, 옵션)`은 응답에 Set-Cookie 꼬리표를 붙여요. · [작성 이유] 장부만 늘리면 브라우저가 처음 받은 날부터 30일 뒤에 쿠키를 버려 로그아웃돼요.
       setCookie(c, 'sid', sid, cookieOpts(c));
-    }
-  }
+    } // [뜻/역할] 기간 연장 if 끝 · [문법] 위 { 와 짝 · [작성 이유] 괄호 짝 맞추기예요
+  } // [뜻/역할] 유효한 세션 if 끝 · [문법] 위 { 와 짝 · [작성 이유] 괄호 짝 맞추기예요
+  // [뜻/역할] 확인이 끝나면 로그인 여부와 상관없이 다음 차례(담당 함수)로 넘겨요. · [문법] `next()`는 다음 처리기 실행, await로 그게 끝날 때까지 기다려요. · [작성 이유] 여기는 "누구인지 확인"만 하고 막지 않아요(막는 건 needLogin). next()를 빼먹으면 응답이 오지 않아요.
   await next();
-}
+} // [뜻/역할] loadSession 함수 끝 · [문법] 위 { 와 짝 · [작성 이유] 괄호 짝 맞추기예요
 
 // [뜻/역할] 회원가입이나 로그인에 성공했을 때 새 세션 출입증을 발급하고 브라우저에 쿠키를 심어 줘요.
 // [문법]
@@ -60,27 +70,37 @@ export async function loadSession(c, next) {
 // - `c.env.DB.batch([...])`로 ① 만료된 옛날 세션 청소(`DELETE`)와 ② 새 세션 저장(`INSERT`)을 한 번에 묶어 실행해요.
 // [작성 이유] 따로 청소 스케줄러를 두지 않아도 누군가 로그인할 때마다 만료된 세션이 자동으로 정리되고, 쿠키에 새 `sid`가 안전하게 설정되게 하기 위해서예요.
 export async function startSession(c, uid) {
+  // [뜻/역할] 무작위 아이디 두 개를 이어 72글자짜리 세션 번호를 만들어요. · [문법] `crypto.randomUUID()`는 36글자 무작위 UUID, 글자끼리 +는 이어 붙이기예요. · [작성 이유] 남이 추측할 수 없을 만큼 길고 무작위여야 남의 계정에 들어올 수 없어요.
   const sid = crypto.randomUUID() + crypto.randomUUID();
+  // [뜻/역할] 아래 두 SQL을 한 묶음으로 실행해요. · [문법] `DB.batch([문장, 문장])`은 차례로, 한 트랜잭션으로 실행해요. · [작성 이유] DB에 한 번만 다녀와 빠르고, 하나라도 실패하면 둘 다 취소돼요.
   await c.env.DB.batch([
+    // [뜻/역할] 이미 만료된 세션 줄을 모두 지워요. · [문법] `<=`는 작거나 같다, 여기선 문장만 준비하고 실행은 batch가 해요. · [작성 이유] 따로 청소 프로그램 없이 누군가 로그인할 때마다 장부를 정리해요.
     c.env.DB.prepare('DELETE FROM sessions WHERE expires <= ?').bind(Date.now()),
+    // [뜻/역할] 새 세션 줄(번호, 회원, 30일 뒤 만료)을 넣어요. · [문법] `INSERT INTO 표 (칸들) VALUES (?, ?, ?)`에 bind로 값 세 개를 순서대로 끼워요. · [작성 이유] 이 줄이 있어야 다음 요청에서 loadSession이 이 사람을 알아봐요.
     c.env.DB.prepare('INSERT INTO sessions (sid, uid, expires) VALUES (?, ?, ?)').bind(sid, uid, Date.now() + DAYS30),
-  ]);
+  ]); // [뜻/역할] batch 배열 끝 · [문법] ]는 배열 끝, )는 batch( 끝 · [작성 이유] 괄호 짝 맞추기예요
+  // [뜻/역할] 새 sid를 브라우저에 쿠키로 심어요. · [문법] setCookie에 위의 cookieOpts 옵션을 줘요. · [작성 이유] 브라우저가 번호를 알아야 다음 요청에 같이 보내요.
   setCookie(c, 'sid', sid, cookieOpts(c));
-}
+} // [뜻/역할] startSession 함수 끝 · [문법] 위 { 와 짝 · [작성 이유] 괄호 짝 맞추기예요
 
 // [뜻/역할] 로그아웃하거나 회원 탈퇴할 때 DB의 세션 기록과 브라우저의 쿠키를 둘 다 지워요.
 // [문법] `sessions` 표에서 현재 `sid` 줄을 `DELETE`하고, `deleteCookie`로 브라우저 쿠키도 만료시켜요.
 // [작성 이유] 브라우저 쿠키만 지우면 미리 복사해 둔 `sid`로 계속 요청을 보낼 수 있기 때문에, 서버 장부(DB)에서도 즉시 지워 출입증을 완전히 무효화하기 위해서예요.
 export async function endSession(c) {
+  // [뜻/역할] loadSession이 넣어 둔 지금 세션 번호를 꺼내요. 비로그인이면 undefined예요. · [문법] c.get(이름)이에요. · [작성 이유] 이미 "유효하다"고 확인된 번호만 지우려고요.
   const sid = c.get('sid');
+  // [뜻/역할] 세션 번호가 있으면 장부에서 그 줄을 지워요. · [문법] 실행할 문장이 하나라 if 뒤에 중괄호 없이 한 줄로 썼어요. · [작성 이유] 누가 쿠키 값을 복사해 뒀어도 장부에서 지워져 더는 못 써요(진짜 로그아웃).
   if (sid) await c.env.DB.prepare('DELETE FROM sessions WHERE sid = ?').bind(sid).run();
+  // [뜻/역할] 브라우저의 sid 쿠키를 지우라는 꼬리표(Max-Age=0)를 붙여요. · [문법] `deleteCookie(요청가방, 이름, 옵션)`이에요. · [작성 이유] 심을 때와 같은 path('/')를 줘야 브라우저가 같은 쿠키로 알아보고 지워요.
   deleteCookie(c, 'sid', { path: '/' });
-}
+} // [뜻/역할] endSession 함수 끝 · [문법] 위 { 와 짝 · [작성 이유] 괄호 짝 맞추기예요
 
 // [뜻/역할] 로그인이 꼭 필요한 API(작품 등록·수정·삭제, 응원, 북마크, 신고, 내 정보 수정 등) 앞에 세워 두는 검문소 미들웨어예요.
 // [문법] `c.get('uid')`가 없으면 `401 Unauthorized` 상태 코드와 함께 에러 JSON을 즉시 반환하고, 있으면 `await next()`로 통과시켜요.
 // [작성 이유] 각 API 함수마다 로그인 체크 `if (!c.get('uid')) ...`를 중복해서 적지 않고 라우트 선언부에 `needLogin`만 끼워 넣기 위해서예요.
 export async function needLogin(c, next) {
+  // [뜻/역할] 회원 번호가 없으면 401과 안내 JSON을 보내고 여기서 끝내요. · [문법] return으로 끝내서 아래 next()가 실행되지 않아요. · [작성 이유] 화면은 401을 보고 로그인 화면으로 보내는 등 처리할 수 있어요.
   if (!c.get('uid')) return c.json({ error: '로그인이 필요해요' }, 401);
+  // [뜻/역할] 로그인했으면 담당 함수로 통과시켜요. · [문법] await next()예요. · [작성 이유] 이 줄이 없으면 로그인한 사람도 응답을 못 받아요.
   await next();
-}
+} // [뜻/역할] needLogin 함수 끝 · [문법] 위 { 와 짝 · [작성 이유] 괄호 짝 맞추기예요

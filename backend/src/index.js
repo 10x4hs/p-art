@@ -24,8 +24,11 @@ import { loadSession } from './session.js';
 // [문법] `export default`로 내보낸 라우터는 중괄호 없이, `export async function`으로 내보낸 함수는 중괄호(`{ projectPage }`)로 가져와요.
 // [작성 이유] 모든 API 코드를 한 파일에 몰아넣으면 너무 길어지므로, 역할별로 파일을 깔끔하게 나누어 관리하기 위해서예요.
 import auth from './routes/auth.js';
+// [뜻/역할] 작품 API 묶음(목록·상세·등록·수정·삭제·응원·북마크·감상·신고)을 가져와요. · [문법] projects.js가 `export default`로 내보내서 중괄호 없이 받아요. · [작성 이유] 가장 큰 기능이라 파일을 따로 나눠 관리해요.
 import projects from './routes/projects.js';
+// [뜻/역할] 관리자 전용 API 묶음(신고 목록·숨김·회원 관리)을 가져와요. · [문법] admin.js의 `export default`를 중괄호 없이 받아요. · [작성 이유] 관리자 기능을 한 파일에 모아, 그 파일 첫머리 검문소 하나로 전부 지키려고요.
 import admin from './routes/admin.js';
+// [뜻/역할] 공유 미리보기(OG 태그) 함수 `projectPage`를 가져와요. · [문법] og.js가 이름 붙여 내보내서(`export async function`) 중괄호로 받아요. · [작성 이유] 아래 `/project`, `/project.html` 주소에 연결하려고요.
 import { projectPage } from './og.js';
 
 // [뜻/역할] Hono 서버 앱 인스턴스를 하나 새로 만들어요.
@@ -62,12 +65,14 @@ app.route('/api/admin', admin);
 // [문법] `/project`와 `/project.html` 두 주소 모두 `projectPage` 핸들러로 연결해요.
 // [작성 이유] 카카오톡·디스코드·슬랙 같은 메신저에 링크를 공유할 때, 메신저 봇은 자바스크립트를 실행하지 않으므로 서버가 HTML의 `<meta property="og:...">` 태그를 미리 바꿔 줘야 예쁜 미리보기 카드가 뜨기 때문이에요.
 app.get('/project', projectPage);
+// [뜻/역할] `/project.html?id=번호` 요청도 같은 미리보기 함수가 처리해요. · [문법] 바로 위 줄과 같은 `app.get(주소, 함수)`예요. · [작성 이유] 사이트 안 링크는 보통 .html이 붙은 모양이라, 두 주소를 다 등록해야 어느 쪽으로 공유해도 카드가 떠요.
 app.get('/project.html', projectPage);
 
 // [뜻/역할] 프론트엔드 화면에서도 서버와 똑같은 분야 목록을 쓸 수 있도록 자바스크립트 파일 형태로 내려줘요.
 // [문법] `JSON.stringify(CATS)`로 배열을 문자열로 바꾼 뒤 `window.CATS = [...];` 코드로 감싸서 `text/javascript` 타입으로 응답해요.
 // [작성 이유] HTML 파일마다 분야 목록을 복사해 넣지 않고 `<script src="/shared/categories.js"></script>` 한 줄로 최신 목록을 받아 쓰기 위해서예요.
 app.get('/shared/categories.js', (c) =>
+  // [뜻/역할] `window.CATS = ["웹사이트", …];` 한 줄짜리 자바스크립트를 200(성공)으로 보내요. · [문법] `c.body(내용, 상태, 헤더)`, 백틱 안 `${}`는 값 끼우기, `JSON.stringify`는 배열을 글자로 바꾸기예요. · [작성 이유] charset=utf-8이 없으면 한글이 깨질 수 있고, no-cache라야 목록을 고쳤을 때 옛 목록이 남지 않아요.
   c.body(`window.CATS = ${JSON.stringify(CATS)};`, 200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache' }));
 
 // [뜻/역할] R2 버킷(`c.env.IMAGES`)에 저장된 작품 사진을 꺼내 브라우저에 보내 줘요.
@@ -77,10 +82,13 @@ app.get('/shared/categories.js', (c) =>
 // - 있으면 `obj.body`(스트림)와 원래 이미지 타입(`contentType`), 1년(`31536000`초) 캐시 헤더를 붙여 응답해요.
 // [작성 이유] 사진을 올릴 때마다 새 무작위 UUID 키를 쓰므로 같은 키의 사진 내용은 절대 바뀌지 않아요(`immutable`). 그래서 브라우저와 CDN이 1년 동안 캐시하게 해 속도를 높이고 비용을 아껴요.
 app.get('/uploads/:key', async (c) => {
+  // [뜻/역할] 주소의 `:key` 값으로 R2 사진 창고(IMAGES)에서 파일을 찾아요. 없으면 null이에요. · [문법] `c.req.param('key')`는 주소 조각, `c.env.IMAGES`는 wrangler.jsonc의 R2 바인딩, `await`는 다 찾을 때까지 기다리기예요. · [작성 이유] await가 없으면 결과 대신 "아직 안 끝난 약속(Promise)"이 담겨 다음 검사가 틀려져요.
   const obj = await c.env.IMAGES.get(c.req.param('key'));
+  // [뜻/역할] 사진이 없으면 404 응답을 보내고 끝내요. · [문법] `!obj`는 "없으면", `return`은 즉시 끝내기, `c.notFound()`는 Hono가 준비한 404 응답이에요. · [작성 이유] 이 검사가 없으면 없는 물건의 .body를 읽다가 500 에러가 나요.
   if (!obj) return c.notFound();
+  // [뜻/역할] 사진 내용(스트림)에 원래 사진 종류와 1년 캐시 꼬리표를 붙여 보내요. · [문법] `?.`는 없으면 에러 대신 undefined, `||`는 기본값(image/jpeg), max-age=31536000은 365일(초)이에요. · [작성 이유] 사진 키는 올릴 때마다 새 UUID라 같은 키의 내용은 절대 안 바뀌어서, 오래 저장해도 안전하고 빨라져요.
   return c.body(obj.body, 200, { 'Content-Type': obj.httpMetadata?.contentType || 'image/jpeg', 'Cache-Control': 'public, max-age=31536000, immutable' });
-});
+}); // [뜻/역할] 사진 창구 함수 끝 · [문법] }는 함수 끝, )는 app.get( 끝 · [작성 이유] 괄호 짝이 맞아야 파일이 실행돼요
 
 // [뜻/역할] 서버 어디서든 에러(`throw`)가 발생했을 때 한곳에서 받아서 일관된 JSON 모양(`{ error: "..." }`)으로 응답하는 공통 에러 처리기예요.
 // [문법] `app.onError((err, c) => ...)`는 라우트 안에서 던져진 모든 예외를 잡아요.
@@ -88,10 +96,13 @@ app.get('/uploads/:key', async (c) => {
 // - 우리가 의도적으로 던진 입력 오류(`bad('메시지', 400)`)는 `err.status`가 있으므로 그 상태 코드와 친절한 안내 문구를 그대로 보내요.
 // - 예상치 못한 서버 버그는 `console.error(err)`로 서버 로그에만 남기고, 사용자에게는 내부 구조가 노출되지 않도록 안전한 500 안내 문구를 보내기 위해서예요.
 app.onError((err, c) => {
+  // [뜻/역할] 에러에 status가 있으면 그 번호와 메시지로 `{ error }` JSON을 보내요. · [문법] `c.json(객체, 상태코드)`, `err.message`는 new Error(글)에 넣은 글이에요. · [작성 이유] status가 붙은 에러는 util.js의 bad()로 일부러 던진 안내라 사용자에게 보여 줘도 안전해요.
   if (err.status) return c.json({ error: err.message }, err.status);
+  // [뜻/역할] 예상 못 한 에러의 자세한 내용을 서버 로그에 남겨요. · [문법] `console.error(값)`은 에러 로그 출력이에요. · [작성 이유] wrangler.jsonc에서 observability를 켜 둬서 Cloudflare 대시보드에서 원인을 찾을 수 있어요.
   console.error(err);
+  // [뜻/역할] 사용자에게는 친절한 안내 문장만 500(서버 오류)으로 보내요. · [문법] 위와 같은 `c.json(객체, 500)`이에요. · [작성 이유] 진짜 에러 내용(경로·SQL 등)을 밖에 보여 주면 해커에게 서버 구조 힌트가 돼요.
   return c.json({ error: '서버에서 문제가 생겼어요. 잠시 후 다시 해 주세요' }, 500);
-});
+}); // [뜻/역할] 공통 에러 처리기 끝 · [문법] }는 함수 끝, )는 app.onError( 끝 · [작성 이유] 괄호 짝 맞추기예요
 
 // [뜻/역할] 완성된 Hono 앱을 Cloudflare Workers 런타임이 실행할 수 있도록 기본 내보내기(export)해요.
 // [문법] `export default app;`

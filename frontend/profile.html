@@ -1,4 +1,4 @@
-<!doctype html>
+<!doctype html> <!-- [뜻/역할] HTML5 문서라고 알려요 · [문법] 문서 형식 선언 · [작성 이유] 없으면 옛날 호환 모드로 그려져요 -->
 <!-- ==========================================================================
   [파일 개요] 작가 프로필 및 내 공간 페이지(`/profile.html?id=회원번호`)예요.
   - 누구나 볼 수 있는 항목: 작가 닉네임·소개(`#info`), 직접 걸어 둔 작품(`#grid`), 팀원으로 함께 만든 작품(`#team`).
@@ -6,53 +6,97 @@
     내 비공개 작품, 작품별 조회·응원·감상·북마크 통계 표(`#stats`), 내가 북마크한 작품 모아 보기(`#saved`).
   [비유] 작가 개인전 방이자, 본인에게는 작업 기록과 스크랩북을 관리하는 개인 서재예요.
 =========================================================================== -->
+<!-- [뜻/역할] 문서 뿌리 요소, 한국어 문서 · [문법] lang="ko" · [작성 이유] 낭독기·번역 제안이 한국어로 맞게 동작해요 -->
 <html lang="ko">
+<!-- [뜻/역할] 안 보이는 문서 정보 영역 시작 · [문법] head 여는 태그 · [작성 이유] 준비물을 본문보다 먼저 읽게 해요 -->
 <head>
+<!-- [뜻/역할] UTF-8 인코딩과 휴대폰 화면 폭 설정 · [문법] 빈 태그 meta 두 개 · [작성 이유] 한글 깨짐과 깨알 글씨를 막아요 -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- [뜻/역할] 브라우저 탭 제목 · [문법] title 태그 · [작성 이유] 어떤 페이지인지 탭에서 바로 알아요 -->
 <title>프로필 · PART</title>
 <!-- [뜻/역할] 공유 미리보기 기본 메타 태그예요. -->
+<!-- [뜻/역할] 사이트 소개 문장 · [문법] name="description" · [작성 이유] 검색·공유 카드에 설명이 나와요 -->
 <meta name="description" content="수행평가로 만든 웹페이지·게임·도구를 링크 대신 작품처럼 걸어 두는 학생 전시관이에요.">
+<!-- [뜻/역할] 웹사이트 종류와 이름 PART · [문법] Open Graph는 property 속성 · [작성 이유] 메신저 카드에 사이트 이름이 나와요 -->
 <meta property="og:type" content="website"><meta property="og:site_name" content="PART">
+<!-- [뜻/역할] 공유 카드 제목 · [문법] og:title · [작성 이유] 카드 제목을 직접 정해요 -->
 <meta property="og:title" content="PART · 학생 작품 전시관">
+<!-- [뜻/역할] 공유 카드 설명 · [문법] og:description · [작성 이유] 무슨 사이트인지 알려요 -->
 <meta property="og:description" content="수행평가로 만든 웹페이지·게임·도구를 링크 대신 작품처럼 걸어 두는 학생 전시관이에요.">
+<!-- [뜻/역할] 공유 카드 사진 · [문법] https 전체 주소 · [작성 이유] 메신저 서버가 밖에서 가져가야 해서 절대 주소예요 -->
 <meta property="og:image" content="https://p-art.swx2.workers.dev/img/hero.jpg">
+<!-- [뜻/역할] 이 페이지 공식 주소 · [문법] og:url · [작성 이유] 공유 주소를 하나로 묶어요 -->
 <meta property="og:url" content="https://p-art.swx2.workers.dev/profile.html">
+<!-- [뜻/역할] 트위터 큰 사진 카드 · [문법] twitter:card · [작성 이유] 큰 사진이 눈에 띄어요 -->
 <meta name="twitter:card" content="summary_large_image">
+<!-- [뜻/역할] 트위터 카드 제목 · [문법] twitter:title · [작성 이유] 트위터에도 같은 제목 -->
 <meta name="twitter:title" content="PART · 학생 작품 전시관">
+<!-- [뜻/역할] 트위터 카드 설명 · [문법] twitter:description · [작성 이유] 트위터에도 같은 설명 -->
 <meta name="twitter:description" content="수행평가로 만든 웹페이지·게임·도구를 링크 대신 작품처럼 걸어 두는 학생 전시관이에요.">
+<!-- [뜻/역할] 트위터 카드 사진 · [문법] 절대 주소 · [작성 이유] og:image와 같은 이유 -->
 <meta name="twitter:image" content="https://p-art.swx2.workers.dev/img/hero.jpg">
+<!-- [뜻/역할] 저장된 테마가 밝은 테마면 그리기 전에 html에 light 클래스를 붙여요 · [문법] localStorage.getItem, classList.add, try/catch를 한 줄로 · [작성 이유] CSS보다 먼저 실행해 화면 깜빡임을 막고, 저장소가 막혀도 에러가 안 나요 (setTheme: app.js:55) -->
 <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+<!-- [뜻/역할] 글꼴 서버에 미리 연결 · [문법] rel="preconnect" · [작성 이유] 글꼴을 조금 더 빨리 받아요 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- [뜻/역할] 영문·한글(+고정폭 JetBrains Mono) 글꼴을 받아요 · [문법] family=이름:wght@굵기 를 &로 잇기, display=swap · [작성 이유] 기기마다 같은 글꼴, .mono 라벨은 고정폭 글꼴(style.css:31) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<!-- [뜻/역할] 사이트 공통 CSS · [문법] 사이트 기준 주소 · [작성 이유] 모든 페이지 디자인을 통일해요 -->
 <link rel="stylesheet" href="/style.css">
+<!-- [뜻/역할] 머리 영역 끝 · [문법] 닫는 태그 · [작성 이유] 여기부터 본문이에요 -->
 </head>
+<!-- [뜻/역할] 본문 시작 · [문법] class="sr" · [작성 이유] 일반 페이지용 기본 규칙(style.css:17~22)이 이 안에만 적용돼요 -->
 <body class="sr">
+<!-- [뜻/역할] 위쪽 메뉴가 들어갈 빈 자리 · [문법] id="nav" · [작성 이유] nav()가 진짜 메뉴로 통째로 바꿔요 (app.js:75) -->
 <div id="nav"></div>
+<!-- [뜻/역할] 본론 영역 시작 · [문법] main + .wrap(가운데 정렬) + .page-top · [작성 이유] 내용을 페이지 폭에 맞춰 가운데 놓아요 -->
 <main class="wrap page-top">
+  <!-- [뜻/역할] 작가 정보 또는 내 정보 수정 폼이 들어갈 빈 영역 · [문법] section id="info" · [작성 이유] 내 프로필인지에 따라 아래 코드가 다른 내용을 채워요 -->
   <section id="info"></section>
+  <!-- [뜻/역할] "Works / 걸어 둔 작품" 섹션 제목 · [문법] id="worksTitle" · [작성 이유] 항상 보이는 제목이라 미리 써 두고, 내 프로필이면 "내가 건 작품"으로 바꿔요 -->
   <div class="sec-head" style="margin:72px 0 34px"><div><p class="mono">Works</p><h2 class="h2" id="worksTitle">걸어 둔 <b>작품</b></h2></div></div>
+  <!-- [뜻/역할] 작품 카드 격자 자리 · [문법] class="grid" · [작성 이유] 아래 코드가 card()로 채워요 -->
   <div class="grid" id="grid"></div>
+  <!-- [뜻/역할] 작품 통계 표 자리 · [문법] 빈 div · [작성 이유] 내 프로필이고 작품이 있을 때만 채워요 -->
   <div id="stats"></div>
+  <!-- [뜻/역할] "함께 만든 작품" 자리 · [문법] 빈 div · [작성 이유] 팀원으로 참여한 작품이 있을 때만 채워요 -->
   <div id="team"></div>
+  <!-- [뜻/역할] "모아 보기(북마크)" 자리 · [문법] 빈 div · [작성 이유] 내 프로필일 때만 채워요 -->
   <div id="saved"></div>
+<!-- [뜻/역할] 본론 영역 끝 · [문법] 닫는 태그 · [작성 이유] main의 짝이에요 -->
 </main>
+<!-- [뜻/역할] 바닥글이 들어갈 빈 자리 · [문법] id="foot" · [작성 이유] nav()가 공통 바닥글로 바꿔요 (app.js:69) -->
 <div id="foot"></div>
 
+<!-- [뜻/역할] 공통 도구 상자 app.js를 불러와요 · [문법] script src · [작성 이유] 아래 코드가 $, api, esc, nav, toast 등을 쓰니 먼저 불러야 해요 -->
 <script src="/js/app.js"></script>
+<!-- [뜻/역할] 이 페이지 전용 자바스크립트 시작 · [문법] src 없는 script · [작성 이유] 이 페이지에서만 쓰는 코드예요 -->
 <script>
 // [뜻/역할] 주소창에서 조회할 회원 번호(`id`)를 꺼내고, 각 섹션 제목 HTML을 똑같은 모양으로 만들어 주는 `head(영문소제목, 한글제목)` 함수를 준비해요.
 const id = param('id');
+// [보충] head('Stats', '작품 <b>통계</b>')처럼 이 파일에 직접 쓴 고정 글자만 넣어서 esc가 없어도 안전하고, b 태그가 살아 있어야 해요
 const head = (en, ko) => `<div class="sec-head" style="margin:72px 0 34px"><div><p class="mono">${en}</p><h2 class="h2">${ko}</h2></div></div>`;
 
 // [뜻/역할] 현재 로그인한 사용자(`me`)와 프로필 대상 회원(`u`)을 불러와 본인 여부(`mine`)에 맞춰 프로필 화면과 작품 목록들을 차례대로 그려요.
 (async () => {
+  // [뜻/역할] 메뉴를 그리고 로그인한 내 정보(없으면 null)를 받아요 · [문법] nav() (app.js:68) → GET /api/me · [작성 이유] 내 프로필인지 판단하고 이메일·학번·이름을 폼에 채우려고요
   const me = await nav();
+  // [뜻/역할] 프로필 주인의 공개 정보(번호·닉네임·소개)를 받아요, 실패하면 null · [문법] .catch(() => null) · [작성 이유] 공개 API는 이메일·학번·이름을 주지 않아요 (auth.js:142)
   const u = await api('/api/users/' + id).catch(() => null);
+  // [뜻/역할] 없는 회원이면 안내 상자를 그리고 끝내요 · [문법] notFound(), return (대입) · [작성 이유] 빈 화면 대신 이유를 보여 줘요
   if (!u) return ($('#info').innerHTML = notFound('없는 사용자예요.'));
+  // [뜻/역할] 로그인했고 내 번호와 같으면 내 프로필(mine) · [문법] me && …는 me가 null이면 null을 돌려줘 에러를 막아요, ===는 정확히 같음 · [작성 이유] 비로그인일 때 me.id를 바로 읽으면 에러가 나요
   const mine = me && me.id === u.id;
+  // [뜻/역할] 탭 제목을 "닉네임 · PART"로 · [문법] document.title · [작성 이유] 누구의 프로필인지 탭에서 보여요
   document.title = u.nickname + ' · PART';
 
   // [뜻/역할] 내 프로필(`mine`)이면 이메일 확인·닉네임/소개 수정·로그아웃·탈퇴가 들어 있는 폼(`#pf`)을, 남의 프로필이면 깔끔한 작가 소개 카드만 보여 줘요.
+  // [뜻/역할] 내 프로필이면 수정 폼, 아니면 작가 소개 카드를 #info에 그려요 (57~75줄은 템플릿 글자 안이라 여기서 설명해요) · [문법] 삼항 연산자 + 여러 줄 템플릿 · [작성 이유] 같은 자리에 상황별로 다른 내용을 보여 줘요
+  // 57~58줄 수정 폼 #pf와 "My page" 라벨 / 59줄 로그인 이메일 표시(esc) / 60줄 닉네임 칸(value=esc, 20자)
+  // 61줄 학번 칸(name=studentNo, 숫자 키패드, 10자, required) / 62줄 이름 칸(name=realName: 폼의 원래 name 속성과 헷갈리지 않게 지은 이름으로 보여요(추정), required)
+  // 63줄 소개 textarea(200자, 처음 값은 태그 사이에 esc로) / 64줄 에러 안내 줄 #err
+  // 65~69줄 버튼: 저장(type 없음이라 submit), 로그아웃 #out, 회원 탈퇴 #bye (둘은 type="button"이라 폼 제출 안 함)
+  // 70줄 폼을 닫고 남의 프로필용 템플릿 시작 / 71~75줄 "Maker" 카드: 닉네임 h1, 소개가 있을 때만 소개 문단
   $('#info').innerHTML = mine ? `
     <form class="prof glass" id="pf">
       <p class="mono">My page · 내 정보</p>
@@ -75,26 +119,42 @@ const head = (en, ko) => `<div class="sec-head" style="margin:72px 0 34px"><div>
     </div>`;
 
   // [뜻/역할] 내 프로필일 때만 저장(`PUT /api/me`), 로그아웃(`POST /api/logout`), 회원 탈퇴(`DELETE /api/me`) 버튼 동작을 연결해요.
+  // [뜻/역할] 내 프로필일 때만 아래 버튼들을 연결해요 · [문법] if 블록 · [작성 이유] 남의 프로필엔 #pf, #out, #bye가 없어서 연결하면 에러가 나요
   if (mine) {
+    // [뜻/역할] 섹션 제목을 "내가 건 작품"으로 바꿔요 · [문법] innerHTML(고정 글자) · [작성 이유] 내 공간이라는 느낌을 줘요
     $('#worksTitle').innerHTML = '내가 건 <b>작품</b>';
+    // [뜻/역할] 수정 폼 제출 처리 함수를 연결해요 · [문법] onsubmit + async · [작성 이유] 저장 요청을 보내려고요
     $('#pf').onsubmit = async (e) => {
+      // [뜻/역할] 기본 제출(새로 고침)을 막아요 · [문법] preventDefault() · [작성 이유] api()로 직접 보내요
       e.preventDefault();
+      // [뜻/역할] 제출된 폼을 f라는 짧은 이름에 담아요 · [문법] submit 이벤트의 e.target은 폼 · [작성 이유] 다음 줄을 짧게 쓰려고요
       const f = e.target;
+      // [뜻/역할] 닉네임·소개·학번·이름을 저장하고, 성공하면 알림과 함께 위쪽 메뉴의 내 닉네임(.nav-me)도 바꿔요 · [문법] PUT /api/me, realName 칸 값을 name으로 보냄 · [작성 이유] 서버(auth.js:104)가 최신 내 정보를 돌려줘 새로 고침 없이 반영돼요
       try { const r = await api('/api/me', 'PUT', { nickname: f.nickname.value.trim(), bio: f.bio.value, studentNo: f.studentNo.value.trim(), name: f.realName.value.trim() }); $('#err').textContent = ''; toast('저장했어요'); $('.nav-me').textContent = r.nickname; }
+      // [뜻/역할] 실패하면 서버 문구를 폼 아래에 · [문법] catch · [작성 이유] "학번은 숫자 4~10자리" 같은 이유를 바로 보여 줘요
       catch (err) { $('#err').textContent = '⚠ ' + err.message; }
+    // [뜻/역할] 위 함수(이벤트 처리기)를 닫아요 · [문법] 닫는 중괄호 + 문장 끝 ; · [작성 이유] 괄호 짝 맞추기
     };
+    // [뜻/역할] 로그아웃 요청 후 홈으로 · [문법] POST /api/logout (auth.js:91) · [작성 이유] 로그인 쿠키는 httpOnly라 자바스크립트가 못 지워서 서버에 부탁해요
     $('#out').onclick = async () => { await api('/api/logout', 'POST'); location.href = '/'; };
+    // [뜻/역할] 탈퇴 버튼 처리 함수 · [문법] onclick + async · [작성 이유] 탈퇴 요청을 보내려고요
     $('#bye').onclick = async () => {
+      // [뜻/역할] 확인을 누르면 탈퇴 요청 후 홈으로 · [문법] confirm(), DELETE /api/me (auth.js:123) · [작성 이유] 되돌릴 수 없어서 무엇이 지워지는지 먼저 알려요
       if (confirm('계정과 작품, 받은 감상이 모두 삭제돼요. 정말 탈퇴할까요?')) { await api('/api/me', 'DELETE'); location.href = '/'; }
+    // [뜻/역할] 위 함수(이벤트 처리기)를 닫아요 · [문법] 닫는 중괄호 + 문장 끝 ; · [작성 이유] 괄호 짝 맞추기
     };
+  // [뜻/역할] if (mine) 블록 끝 · [문법] 닫는 중괄호 · [작성 이유] 괄호 짝 맞추기
   }
 
   // [뜻/역할] 이 회원이 직접 올린 작품 목록(`?user=번호`)을 가져와 그려요(내 프로필이면 비공개 작품도 함께 포함돼요).
   const list = await api('/api/projects?sort=new&user=' + id);
+  // [뜻/역할] 작품이 있으면 카드들로 격자를 채워요 · [문법] list.map(card)는 각 작품을 card()에 넣어요 (app.js:128) · [작성 이유] 모든 페이지가 같은 카드 모양을 써요
   $('#grid').innerHTML = list.length ? list.map(card).join('')
+    // [뜻/역할] 작품이 없으면 안내와, 내 프로필이면 "내 작품 걸기" 버튼 · [문법] 삼항 + 템플릿 · [작성 이유] 빈 화면 대신 다음 할 일을 알려요
     : `<div class="empty glass"><p>아직 걸린 작품이 없어요.</p>${mine ? '<a class="btn btn-hot" href="/edit.html">내 작품 걸기</a>' : ''}</div>`;
 
   // [뜻/역할] 내 프로필이면서 올린 작품이 있으면, 각 작품의 조회·응원·감상·북마크 수를 한눈에 비교하는 통계 표(`#stats`)를 그려요.
+  // [보충] 아래 99~101줄은 템플릿 글자 안이라 여기서 설명해요: 99줄 표 머리줄(th scope="col"로 세로줄 제목 표시), 100줄 작품마다 제목 링크(esc)·조회·응원·감상·북마크 수, 101줄 표 닫기
   if (mine && list.length) $('#stats').innerHTML = head('Stats', '작품 <b>통계</b>') + `<div class="tbl glass"><table>
     <thead><tr><th scope="col">작품</th><th scope="col">조회</th><th scope="col">응원</th><th scope="col">감상</th><th scope="col">북마크</th></tr></thead>
     <tbody>${list.map((p) => `<tr><td><a href="/project.html?id=${p.id}">${esc(p.title)}</a></td><td>${p.views}</td><td>${p.likes}</td><td>${p.comments}</td><td>${p.bookmarks}</td></tr>`).join('')}</tbody>
@@ -102,12 +162,21 @@ const head = (en, ko) => `<div class="sec-head" style="margin:72px 0 34px"><div>
 
   // [뜻/역할] 이 회원이 팀원으로 참여한 작품 목록(`?member=번호`)과, 내 프로필인 경우 내가 북마크한 작품 목록(`?bookmarked=1`)을 가져와 그려요.
   const team = await api('/api/projects?sort=new&member=' + id);
+  // [뜻/역할] 함께 만든 작품이 있으면 제목과 카드 격자를 그려요 · [문법] head() + map(card) · [작성 이유] 없으면 섹션을 아예 안 보여 줘요
   if (team.length) $('#team').innerHTML = head('Team', '함께 만든 <b>작품</b>') + `<div class="grid">${team.map(card).join('')}</div>`;
+  // [뜻/역할] 남의 프로필이면 여기서 끝 · [문법] return · [작성 이유] 북마크는 "내" 것이라 남에게 보여 줄 게 없어요
   if (!mine) return;
+  // [뜻/역할] 내가 북마크한 작품을 받아요 · [문법] bookmarked=1, 주소에 회원번호가 없어요 · [작성 이유] 서버가 쿠키의 로그인 정보로 찾아서(projects.js:111) 남의 북마크를 볼 수 없어요
   const saved = await api('/api/projects?sort=new&bookmarked=1');
+  // [뜻/역할] "Saved / 모아 보기" 제목과 북마크 카드 격자 · [문법] head() + 괄호 안 삼항 · [작성 이유] 비어 있어도 제목은 보여 "여기 모인다"를 알려요
   $('#saved').innerHTML = head('Saved', '모아 <b>보기</b>') + (saved.length ? `<div class="grid">${saved.map(card).join('')}</div>`
+    // [뜻/역할] 북마크가 없으면 사용법 안내와 전시관 링크 · [문법] 삼항의 : 뒤 부분 · [작성 이유] 기능을 처음 보는 사람에게 쓰는 법을 알려요
     : '<div class="empty glass"><p>아직 북마크한 작품이 없어요. 작품 페이지에서 ☆ 북마크를 눌러 보세요.</p><a class="btn btn-hot" href="/works.html">전시관 둘러보기</a></div>');
+// [뜻/역할] 시작 함수를 닫고 바로 실행해요 · [문법] 즉시 실행 함수(IIFE)의 끝, 마지막 ()가 실행 · [작성 이유] ()가 없으면 함수가 만들어지기만 하고 실행되지 않아요
 })();
+// [뜻/역할] 바로 아래 줄에서 전용 스크립트가 끝나요 · [문법] 스크립트 닫는 태그 · [작성 이유] 여기까지가 자바스크립트예요
 </script>
+<!-- [뜻/역할] 본문 끝 · [문법] 닫는 태그 · [작성 이유] body의 짝이에요 -->
 </body>
+<!-- [뜻/역할] 문서 끝 · [문법] 닫는 태그 · [작성 이유] html의 짝이에요 -->
 </html>

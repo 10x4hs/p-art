@@ -1,4 +1,4 @@
-<!doctype html>
+<!doctype html> <!-- [뜻/역할] HTML5 문서라고 알려요 · [문법] 문서 형식 선언 · [작성 이유] 없으면 옛날 호환 모드로 그려져요 -->
 <!-- ==========================================================================
   [파일 개요] 회원가입 페이지(`/signup.html`)예요.
   - `app.js`의 `stepForm()`을 사용해 ① 이메일 → ② 비밀번호(8자 이상, 영문+숫자) → ③ 학번(숫자 4~10자리)
@@ -7,59 +7,109 @@
   - 승인 절차가 없어서 가입에 성공하면 서버가 즉시 로그인 세션까지 만들어 주어 바로 작품을 걸러 갈 수 있어요.
   [비유] 미술관에 처음 온 학생 작가가 작가 등록 카드를 작성하는 곳이에요.
 =========================================================================== -->
+<!-- [뜻/역할] 문서 뿌리 요소, 한국어 문서 · [문법] lang="ko" · [작성 이유] 낭독기·번역 제안이 한국어로 맞게 동작해요 -->
 <html lang="ko">
+<!-- [뜻/역할] 안 보이는 문서 정보 영역 시작 · [문법] head 여는 태그 · [작성 이유] 준비물을 본문보다 먼저 읽게 해요 -->
 <head>
+<!-- [뜻/역할] UTF-8 인코딩과 휴대폰 화면 폭 설정 · [문법] 빈 태그 meta 두 개 · [작성 이유] 한글 깨짐과 깨알 글씨를 막아요 -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- [뜻/역할] 브라우저 탭 제목 · [문법] title 태그 · [작성 이유] 어떤 페이지인지 탭에서 바로 알아요 -->
 <title>가입 · PART</title>
 <!-- [뜻/역할] 공유 미리보기 기본 메타 태그예요. -->
+<!-- [뜻/역할] 사이트 소개 문장 · [문법] name="description" · [작성 이유] 검색·공유 카드에 설명이 나와요 -->
 <meta name="description" content="수행평가로 만든 웹페이지·게임·도구를 링크 대신 작품처럼 걸어 두는 학생 전시관이에요.">
+<!-- [뜻/역할] 웹사이트 종류와 이름 PART · [문법] Open Graph는 property 속성 · [작성 이유] 메신저 카드에 사이트 이름이 나와요 -->
 <meta property="og:type" content="website"><meta property="og:site_name" content="PART">
+<!-- [뜻/역할] 공유 카드 제목 · [문법] og:title · [작성 이유] 카드 제목을 직접 정해요 -->
 <meta property="og:title" content="PART · 학생 작품 전시관">
+<!-- [뜻/역할] 공유 카드 설명 · [문법] og:description · [작성 이유] 무슨 사이트인지 알려요 -->
 <meta property="og:description" content="수행평가로 만든 웹페이지·게임·도구를 링크 대신 작품처럼 걸어 두는 학생 전시관이에요.">
+<!-- [뜻/역할] 공유 카드 사진 · [문법] https 전체 주소 · [작성 이유] 메신저 서버가 밖에서 가져가야 해서 절대 주소예요 -->
 <meta property="og:image" content="https://p-art.swx2.workers.dev/img/hero.jpg">
+<!-- [뜻/역할] 이 페이지 공식 주소 · [문법] og:url · [작성 이유] 공유 주소를 하나로 묶어요 -->
 <meta property="og:url" content="https://p-art.swx2.workers.dev/signup.html">
+<!-- [뜻/역할] 트위터 큰 사진 카드 · [문법] twitter:card · [작성 이유] 큰 사진이 눈에 띄어요 -->
 <meta name="twitter:card" content="summary_large_image">
+<!-- [뜻/역할] 트위터 카드 제목 · [문법] twitter:title · [작성 이유] 트위터에도 같은 제목 -->
 <meta name="twitter:title" content="PART · 학생 작품 전시관">
+<!-- [뜻/역할] 트위터 카드 설명 · [문법] twitter:description · [작성 이유] 트위터에도 같은 설명 -->
 <meta name="twitter:description" content="수행평가로 만든 웹페이지·게임·도구를 링크 대신 작품처럼 걸어 두는 학생 전시관이에요.">
+<!-- [뜻/역할] 트위터 카드 사진 · [문법] 절대 주소 · [작성 이유] og:image와 같은 이유 -->
 <meta name="twitter:image" content="https://p-art.swx2.workers.dev/img/hero.jpg">
+<!-- [뜻/역할] 글꼴 서버에 미리 연결 · [문법] rel="preconnect" · [작성 이유] 글꼴을 조금 더 빨리 받아요 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- [뜻/역할] 영문·한글(+고정폭 JetBrains Mono) 글꼴을 받아요 · [문법] family=이름:wght@굵기 를 &로 잇기, display=swap · [작성 이유] 기기마다 같은 글꼴, .mono 라벨은 고정폭 글꼴(style.css:31) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap">
+<!-- [뜻/역할] 사이트 공통 CSS · [문법] 사이트 기준 주소 · [작성 이유] 모든 페이지 디자인을 통일해요 -->
 <link rel="stylesheet" href="/style.css">
+<!-- [뜻/역할] 머리 영역 끝 · [문법] 닫는 태그 · [작성 이유] 여기부터 본문이에요 -->
 </head>
+<!-- [뜻/역할] 본문 시작 · [문법] body 태그(sr 클래스 없음) · [작성 이유] 로그인·가입은 .auth-page 전용 디자인을 써요 -->
 <body>
+<!-- [뜻/역할] 가입 화면 전체 상자 · [문법] class="auth-page" · [작성 이유] 꽉 찬 높이·가운데 정렬·어두운 배경을 한 번에 입혀요 (style.css:284) -->
 <div class="auth-page">
+<!-- [뜻/역할] 배경 사진 · [문법] alt=""는 꾸미기용이라 낭독기가 건너뜀 · [작성 이유] 로그인과 같은 분위기를 내요 -->
 <img src="/img/hero.jpg" alt="">
+<!-- [뜻/역할] 사진 위 어두운 막 · [문법] 빈 div · [작성 이유] 흰 글씨가 잘 보이게 해요 -->
 <div class="veil"></div>
+<!-- [뜻/역할] 홈으로 가는 PART 로고 · [문법] a 링크 + aria-label, span 두 개로 P/ART 나눔 · [작성 이유] P와 ART를 다르게 꾸미고 낭독기는 "PART 처음으로"라고 읽어요 -->
 <header><a class="auth-logo" href="/" aria-label="PART 처음으로"><span class="p">P</span><span class="art">ART</span></a></header>
+<!-- [뜻/역할] 핵심 내용 영역 시작 · [문법] main · [작성 이유] 낭독기의 본문 바로 가기 목적지예요 -->
 <main>
+<!-- [뜻/역할] 눈에 안 보이는 큰 제목 "가입" · [문법] h1 + 숨김 클래스 vh · [작성 이유] 낭독기 사용자에게 페이지 이름을 알려요 -->
 <h1 class="vh">가입</h1>
+<!-- [뜻/역할] stepForm이 입력칸을 그릴 빈 무대 · [문법] id="step", 인라인 style로 세로 flex · [작성 이유] stepForm이 $('#step')으로 찾아요 (app.js:192) -->
 <div id="step" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:18px"></div>
+<!-- [뜻/역할] 본론 영역 끝 · [문법] 닫는 태그 · [작성 이유] main의 짝이에요 -->
 </main>
+<!-- [뜻/역할] 바닥의 "이미 가입했나요? · 로그인" 링크 · [문법] footer, 장식 점은 aria-hidden · [작성 이유] 이미 회원이면 바로 로그인으로 가게 해요 -->
 <footer><span>이미 가입했나요?</span><span aria-hidden="true">·</span><a href="/login.html">로그인</a></footer>
+<!-- [뜻/역할] 위에서 연 상자를 닫아요 · [문법] 닫는 태그 · [작성 이유] 짝이 맞아야 구조가 안 깨져요 -->
 </div>
+<!-- [뜻/역할] 공통 도구 상자 app.js를 불러와요 · [문법] script src · [작성 이유] 아래 코드가 $, api, esc, nav, toast 등을 쓰니 먼저 불러야 해요 -->
 <script src="/js/app.js"></script>
+<!-- [뜻/역할] 이 페이지 전용 자바스크립트 시작 · [문법] src 없는 script · [작성 이유] 이 페이지에서만 쓰는 코드예요 -->
 <script>
 // [뜻/역할] 3단계 가입 폼을 실행해요(`counter: true` 옵션으로 상단에 `1 / 3` 진행도를 표시해요).
 // [문법] 만약 서버에서 이미 가입된 이메일이라고 `409 Conflict` 에러를 돌려주면 `flow.goTo(0, err.message)`로 첫 번째(이메일) 단계로 자동 복귀시켜 다른 이메일을 입력하게 안내해요.
+// [주의] 바로 위 주석은 "3단계, 1 / 3"이라고 하지만 실제 단계는 아래 5개라 화면엔 1 / 5가 나와요
 const flow = stepForm([
+  // [뜻/역할] 1단계 이메일 칸 · [문법] ph=안내 글자, type=입력 종류, auto=autocomplete, mode=inputmode, check=검사 함수(정규식 글자@글자.글자) · [작성 이유] 오타를 서버 전에 잡아요 (서버도 auth.js:65에서 다시 검사)
   { ph: '이메일', type: 'email', auto: 'email', mode: 'email', check: (v) => { if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())) throw new Error('이메일 주소를 확인해 주세요'); } },
+  // [뜻/역할] 2단계 비밀번호 칸, 8자 이상+영문+숫자 · [문법] (?=.*[A-Za-z])와 (?=.*\d)는 "어딘가에 영문/숫자가 있어야 함" 전방 탐색, auto 'new-password'는 새 비밀번호 추천 · [작성 이유] 쉬운 비밀번호를 막아요 (서버 auth.js:66과 같은 규칙)
   { ph: '비밀번호 (8자 이상, 영문+숫자)', type: 'password', auto: 'new-password', check: (v) => { if (!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(v)) throw new Error('비밀번호는 8자 이상, 영문과 숫자를 섞어 주세요'); } },
+  // [뜻/역할] 3단계 학번 칸, 숫자 4~10자리 · [문법] type이 없으면 stepForm이 'text'를 씀, mode 'numeric'은 숫자 키패드, ^\d{4,10}$ · [작성 이유] 서버 규칙(auth.js:42)과 같아요
   { ph: '학번 (숫자만, 예: 10101)', auto: 'off', mode: 'numeric', check: (v) => { if (!/^\d{4,10}$/.test(v.trim())) throw new Error('학번은 숫자 4~10자리로 적어 주세요'); } },
+  // [뜻/역할] 4단계 이름 칸, 2~20자 · [문법] v.trim().length로 글자 수, ||는 "또는" · [작성 이유] 관리자만 본다고 안내해 실명을 안심하고 적게 해요 (auth.js:43)
   { ph: '이름 (관리자만 볼 수 있어요)', auto: 'name', check: (v) => { const n = v.trim().length; if (n < 2 || n > 20) throw new Error('이름은 2~20자로 적어 주세요'); } },
+  // [뜻/역할] 5단계 닉네임 칸, 2~20자 · [문법] auto 'nickname' · [작성 이유] 나중에 프로필에서 바꿀 수 있다고 알려 부담을 줄여요 (auth.js:52)
   { ph: '닉네임 (나중에 바꿀 수 있어요)', auto: 'nickname', check: (v) => { const n = v.trim().length; if (n < 2 || n > 20) throw new Error('닉네임은 2~20자로 써 주세요'); } },
+// [뜻/역할] 단계 배열을 닫고 다섯 값을 받는 완료 함수 시작 · [문법] async 화살표 함수 + 배열 구조 분해 · [작성 이유] 번호 대신 이름으로 읽혀 실수가 줄어요
 ], async ([email, password, studentNo, name, nickname]) => {
+  // [뜻/역할] 서버 요청 구간 시작 · [문법] try · [작성 이유] 실패를 잡아 알맞은 단계로 돌려보내려고요
   try {
+    // [뜻/역할] 가입 요청을 보내요 · [문법] api(주소, 'POST', 객체), 비밀번호만 빼고 trim · [작성 이유] 서버(auth.js:61)가 검사·중복 확인·암호화 저장 후 바로 로그인 쿠키까지 만들어요
     await api('/api/signup', 'POST', { email: email.trim(), password, studentNo: studentNo.trim(), name: name.trim(), nickname: nickname.trim() });
+    // [뜻/역할] 입력 무대를 "가입 완료" 화면과 "내 작품 걸기" 링크로 바꿔요 · [문법] 템플릿 리터럴 + esc() · [작성 이유] 닉네임은 사용자 글자라 esc로 XSS를 막고, 가입 직후 할 일로 바로 안내해요
     $('#step').innerHTML = `<div class="auth-done"><p class="t">가입 완료</p><p class="s">${esc(nickname.trim())} 님, 이제 작품을 걸 수 있어요.</p><a href="/edit.html">내 작품 걸기 <span aria-hidden="true">→</span></a></div>`;
+    // [뜻/역할] 링크에 초점 · [문법] .focus() · [작성 이유] 엔터 한 번이면 이동해요
     $('.auth-done a').focus();
+  // [뜻/역할] 가입 실패 에러를 받아요 · [문법] catch (err), err.message와 err.status(app.js:47) · [작성 이유] 문제 칸으로 돌려보내려고요
   } catch (err) {
     // 서버 문구에 맞는 단계로 돌아가요. 이미 있는 이메일(409)이면 이메일 단계로 가요.
     // 어느 칸 문제인지 모르는 오류(네트워크 등)면 마지막 칸에 남아서 → 만 다시 누르면 돼요.
     const k = ['비밀번호', '학번', '이름', '닉네임'].findIndex((w) => err.message.includes(w));
+    // [뜻/역할] 돌아갈 단계 번호를 정해요: 409(이미 있는 이메일)→0, 낱말 못 찾음→4(마지막 칸), 찾음→k+1 · [문법] 중첩 삼항 연산자 · [작성 이유] 단계 0이 이메일이라 낱말 번호보다 한 칸씩 밀려 있어서 +1 해요
     const at = err.status === 409 ? 0 : k < 0 ? 4 : k + 1;
+    // [뜻/역할] 고른 단계로 이동해 서버 문구를 보여 줘요 · [문법] flow.goTo(번호, 문구) (app.js:215) · [작성 이유] 이미 친 값은 남아 있어 틀린 칸만 고치면 돼요
     flow.goTo(at, err.message);
+  // [뜻/역할] 위 블록(함수·if)을 닫아요 · [문법] 닫는 중괄호 · [작성 이유] 괄호 짝이 맞아야 문법 에러가 안 나요
   }
+// [뜻/역할] 완료 함수를 닫고 옵션 { counter: true }를 넘긴 뒤 호출을 닫아요 · [문법] stepForm의 세 번째 인자(옵션 객체) · [작성 이유] 단계가 많아 "1 / 5" 진행 표시를 보여 줘요 (app.js:196)
 }, { counter: true });
+// [뜻/역할] 바로 아래 줄에서 전용 스크립트가 끝나요 · [문법] 스크립트 닫는 태그 · [작성 이유] 여기까지가 자바스크립트예요
 </script>
+<!-- [뜻/역할] 본문 끝 · [문법] 닫는 태그 · [작성 이유] body의 짝이에요 -->
 </body>
+<!-- [뜻/역할] 문서 끝 · [문법] 닫는 태그 · [작성 이유] html의 짝이에요 -->
 </html>
