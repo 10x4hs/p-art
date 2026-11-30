@@ -1,41 +1,72 @@
-<!doctype html>
+<!doctype html> <!-- [뜻/역할] 이 문서가 HTML5라고 알려요 · [문법] 맨 첫 줄에 한 번 쓰는 문서 형식 선언 · [작성 이유] 없으면 옛날 호환 모드로 그려져 레이아웃이 틀어질 수 있어요 -->
 <!-- ==========================================================================
   [파일 개요] 로그인 페이지(`/login.html`)예요.
   - `app.js`의 `stepForm()`을 사용해 ① 이메일 → ② 비밀번호 순서로 한 번에 한 칸씩 입력받아요.
   - 로그인에 성공하면 원래 가려던 페이지(`?next=`)나 홈(`/`)으로 안내해요.
   [비유] 미술관 작가 전용 출입구에서 회원증을 확인하는 곳이에요.
 =========================================================================== -->
+<!-- [뜻/역할] 문서 전체를 감싸는 뿌리 요소를 열고 한국어 문서라고 알려요 · [문법] lang 속성에 언어 코드 ko · [작성 이유] 화면 낭독기가 한국어로 읽고 브라우저가 엉뚱한 번역을 제안하지 않아요 -->
 <html lang="ko">
+<!-- [뜻/역할] 화면에 안 보이는 문서 정보 영역을 시작해요 · [문법] head 여는 태그, 짝은 아래 /head · [작성 이유] 인코딩·제목·CSS 같은 준비물을 본문보다 먼저 읽게 해요 -->
 <head>
+<!-- [뜻/역할] 글자 인코딩을 UTF-8로, 휴대폰 화면 폭을 기기 폭에 맞춰요 · [문법] 빈 태그 meta 두 개를 한 줄에, width=device-width와 initial-scale=1 · [작성 이유] 없으면 한글이 깨지거나 휴대폰에서 글씨가 깨알만 해져요 -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- [뜻/역할] 브라우저 탭에 보이는 제목이에요 · [문법] title 태그 안의 글자가 제목 · [작성 이유] 탭이 여러 개여도 로그인 화면을 바로 찾게 해요 -->
 <title>로그인 · PART</title>
 <!-- [뜻/역할] 공유 미리보기 기본 메타 태그예요. -->
-<meta name="description" content="수행평가로 만든 웹페이지·게임·도구를 링크 대신 작품처럼 걸어 두는 학생 전시관이에요.">
+<!-- [뜻/역할] 이 사이트의 짧은 소개 문장이에요 · [문법] name="description" + content · [작성 이유] 검색 결과나 공유 카드 아래에 설명이 나와요 -->
+<meta name="description" content="학생이 직접 만든 웹페이지·게임·도구를 링크 말고 작품으로 걸어 두는 전시관이에요.">
+<!-- [뜻/역할] 메신저에게 웹사이트이고 이름은 PART라고 알려요 · [문법] Open Graph 태그는 name 대신 property 속성을 써요 · [작성 이유] 카톡 등 링크 카드에 사이트 이름이 나와요 -->
 <meta property="og:type" content="website"><meta property="og:site_name" content="PART">
+<!-- [뜻/역할] 공유 카드에 굵게 나올 제목이에요 · [문법] property="og:title" · [작성 이유] 없으면 메신저가 아무 글자나 골라 제목이 어색해져요 -->
 <meta property="og:title" content="PART · 학생 작품 전시관">
-<meta property="og:description" content="수행평가로 만든 웹페이지·게임·도구를 링크 대신 작품처럼 걸어 두는 학생 전시관이에요.">
+<!-- [뜻/역할] 공유 카드 제목 아래 설명 문장이에요 · [문법] property="og:description" · [작성 이유] 링크를 받은 친구가 무슨 사이트인지 바로 알아요 -->
+<meta property="og:description" content="학생이 직접 만든 웹페이지·게임·도구를 링크 말고 작품으로 걸어 두는 전시관이에요.">
+<!-- [뜻/역할] 공유 카드에 들어갈 대표 사진이에요 · [문법] https로 시작하는 전체 주소(절대 주소) · [작성 이유] 메신저 서버가 밖에서 사진을 가져가서 짧은 주소로는 못 찾아요 (scripts/smoke-test.js:97이 확인) -->
 <meta property="og:image" content="https://p-art.swx2.workers.dev/img/hero.jpg">
+<!-- [뜻/역할] 이 페이지의 공식 주소예요 · [문법] property="og:url" · [작성 이유] 여러 주소로 공유돼도 하나로 묶어 보게 해요 -->
 <meta property="og:url" content="https://p-art.swx2.workers.dev/login.html">
+<!-- [뜻/역할] X(트위터)에서 큰 사진 카드로 보여 달라고 해요 · [문법] name="twitter:card", 값 summary_large_image · [작성 이유] 큰 사진이 눈에 잘 띄어요 -->
 <meta name="twitter:card" content="summary_large_image">
+<!-- [뜻/역할] 트위터 카드 제목이에요 · [문법] name="twitter:title" · [작성 이유] 트위터에도 같은 제목이 나오게 해요 -->
 <meta name="twitter:title" content="PART · 학생 작품 전시관">
-<meta name="twitter:description" content="수행평가로 만든 웹페이지·게임·도구를 링크 대신 작품처럼 걸어 두는 학생 전시관이에요.">
+<!-- [뜻/역할] 트위터 카드 설명이에요 · [문법] name="twitter:description" · [작성 이유] 트위터에도 같은 설명을 보여 줘요 -->
+<meta name="twitter:description" content="학생이 직접 만든 웹페이지·게임·도구를 링크 말고 작품으로 걸어 두는 전시관이에요.">
+<!-- [뜻/역할] 트위터 카드 사진이에요 · [문법] 전체 주소 · [작성 이유] og:image와 같은 이유로 절대 주소를 써요 -->
 <meta name="twitter:image" content="https://p-art.swx2.workers.dev/img/hero.jpg">
+<!-- [뜻/역할] 구글 글꼴 서버에 미리 연결해 두라고 부탁해요 · [문법] rel="preconnect" 힌트 · [작성 이유] 다음 줄 글꼴을 조금 더 빨리 받아요 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- [뜻/역할] 영문 Inter Tight, 한글 Noto Sans KR 글꼴을 굵기 300~700으로 받아요 · [문법] family=이름:wght@굵기 를 &로 잇고, display=swap은 받는 동안 기본 글꼴로 먼저 보여 주기 · [작성 이유] 기기마다 같은 글꼴로 보이고, 늦게 와도 글자가 안 사라져요 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap">
+<!-- [뜻/역할] 사이트 공통 디자인 파일(frontend/style.css)을 불러와요 · [문법] /로 시작하면 사이트 맨 위 폴더 기준 주소 · [작성 이유] 모든 페이지가 같은 CSS를 써서 디자인이 통일돼요 -->
 <link rel="stylesheet" href="/style.css">
+<!-- [뜻/역할] 머리 영역을 닫아요 · [문법] 닫는 태그 · [작성 이유] 여기부터 본문이 시작돼요 -->
 </head>
+<!-- [뜻/역할] 화면에 보이는 본문을 시작해요 · [문법] body, 다른 페이지와 달리 class="sr"가 없어요 · [작성 이유] 로그인 화면은 .auth-page 전용 디자인(style.css:284)을 써서 일반 페이지 규칙이 필요 없어요 -->
 <body>
+<!-- [뜻/역할] 로그인 화면 전체를 감싸는 큰 상자예요 · [문법] div + class="auth-page" · [작성 이유] 화면 높이 가득, 가운데 정렬, 어두운 배경을 한 번에 입혀요 -->
 <div class="auth-page">
+<!-- [뜻/역할] 배경으로 깔 사진이에요 · [문법] img, alt=""는 꾸미기용이라 낭독기가 건너뛰라는 뜻 · [작성 이유] CSS(style.css:285)가 화면 전체에 깔고 세피아 필터로 분위기를 내요 -->
 <img src="/img/hero.jpg" alt="">
+<!-- [뜻/역할] 사진 위에 덮는 반투명 그라데이션 막이에요 · [문법] 내용 없는 빈 div · [작성 이유] 사진 위 흰 글자가 또렷하게 보이게 해요 (style.css:286) -->
 <div class="veil"></div>
+<!-- [뜻/역할] 맨 위 PART 로고, 누르면 홈(/)으로 가요 · [문법] header 안의 a 링크, aria-label은 낭독기용 이름, span 두 개로 P와 ART를 나눔 · [작성 이유] 글자를 나눠야 P와 ART에 다른 색을 줄 수 있고, 낭독기는 "PART 처음으로"라고 읽어요 -->
 <header><a class="auth-logo" href="/" aria-label="PART 처음으로"><span class="p">P</span><span class="art">ART</span></a></header>
+<!-- [뜻/역할] 이 페이지의 핵심 내용 영역을 시작해요 · [문법] 페이지에 하나뿐인 main · [작성 이유] 낭독기의 "본문 바로 가기"가 여기로 와요 -->
 <main>
+<!-- [뜻/역할] 눈에는 안 보이는 큰 제목 "로그인"이에요 · [문법] h1 + 숨김 클래스 vh(style.css:42) · [작성 이유] 화면엔 안 써도 낭독기 사용자에게 페이지 제목이 꼭 필요해요 -->
 <h1 class="vh">로그인</h1>
+<!-- [뜻/역할] 입력칸이 그려질 빈 무대예요 · [문법] id="step", style 속성에 세로 flex·가운데 정렬·간격 18px · [작성 이유] stepForm()이 $('#step')으로 이 상자를 찾아 이메일·비밀번호 칸을 번갈아 그려요 (app.js:192) -->
 <div id="step" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:18px"></div>
+<!-- [뜻/역할] 본론 영역을 닫아요 · [문법] 닫는 태그 · [작성 이유] 짝이 맞아야 구조가 안 깨져요 -->
 </main>
+<!-- [뜻/역할] 바닥에 한 줄 소개와 "가입 신청" 링크를 보여 줘요 · [문법] footer, 가운뎃점은 aria-hidden="true"로 낭독기에서 숨김 · [작성 이유] 아직 회원이 아닌 사람이 바로 가입 페이지로 갈 수 있어요 -->
 <footer><span>프로젝트를 작품처럼 거는 곳</span><span aria-hidden="true">·</span><a href="/signup.html">가입 신청</a></footer>
+<!-- [뜻/역할] .auth-page 상자를 닫아요 · [문법] 닫는 태그 · [작성 이유] 위에서 연 div의 짝이에요 -->
 </div>
+<!-- [뜻/역할] 공통 도구 상자 frontend/js/app.js를 불러와요 · [문법] script src="주소" · [작성 이유] 아래 코드가 stepForm, api, $, esc, param을 쓰기 때문에 반드시 먼저 불러야 해요 -->
 <script src="/js/app.js"></script>
+<!-- [뜻/역할] 이 페이지 전용 자바스크립트를 시작해요 · [문법] src 없는 script는 안쪽에 코드를 직접 써요 · [작성 이유] 로그인에서만 쓰는 짧은 코드라 따로 파일을 만들지 않았어요 -->
 <script>
 // [뜻/역할] 로그인 완료 후 돌아갈 주소(`?next=`)를 안전하게 확인해요.
 // [문법] 반드시 `'/'`로 시작하면서 `'//'`로는 시작하지 않는 내부 경로일 때만 허용하고, 아니면 `'/'`로 고정해요.
@@ -45,15 +76,29 @@ const next = (param('next') || '/').startsWith('/') && !(param('next') || '').st
 // [뜻/역할] 1단계(이메일) → 2단계(비밀번호) 입력 폼을 실행하고, 모두 입력되면 `POST /api/login`을 호출해요.
 // [작성 이유] 로그인이 끝나면 완료 링크(`.auth-done a`)에 자동으로 포커스를 주어 마우스를 쓰지 않고 엔터키만 한 번 더 쳐도 바로 이동할 수 있게 배려했어요.
 const flow = stepForm([
+  // [뜻/역할] 1단계 이메일 칸 설정이에요 · [문법] 객체 { 이름: 값 }. ph=칸 안 안내 글자, type=input 종류, auto=autocomplete, mode=inputmode(폰 키보드), check=검사 함수 (app.js:199~200)
+  // [문법] 정규식 /^[^\s@]+@[^\s@]+\.[^\s@]+$/ 는 "공백·@ 아닌 글자들 @ 글자들 . 글자들" 모양, .test()가 맞으면 true, 틀리면 throw new Error로 에러를 던져요
+  // [작성 이유] 서버에 가기 전에 오타를 바로 알려 줘요. 던진 에러는 stepForm이 잡아 칸 아래에 보여 줘요(app.js:211). 서버도 같은 규칙으로 다시 검사해요(auth.js:23)
   { ph: '이메일', type: 'email', auto: 'email', mode: 'email', check: (v) => { if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())) throw new Error('이메일 주소를 확인해 주세요'); } },
+  // [뜻/역할] 2단계 비밀번호 칸 설정이에요 · [문법] type 'password'는 글자를 가려요, auto 'current-password'는 저장된 비밀번호 자동 채우기, !v는 빈 글자면 참 · [작성 이유] 비밀번호는 공백도 일부일 수 있어 trim 없이 비었는지만 봐요
   { ph: '비밀번호', type: 'password', auto: 'current-password', check: (v) => { if (!v) throw new Error('비밀번호를 입력해 주세요'); } },
+// [뜻/역할] 단계 배열을 닫고, 모든 단계를 통과하면 실행될 완료 함수를 시작해요 · [문법] async 화살표 함수, ([email, password])는 배열 구조 분해로 0번·1번 값을 이름 붙여 꺼내기 · [작성 이유] vals[0]보다 email이라는 이름이 읽기 쉬워요 (app.js:210에서 호출)
 ], async ([email, password]) => {
+  // [뜻/역할] 서버 요청 구간을 시작해요 · [문법] try, 짝은 아래 catch · [작성 이유] 비밀번호가 틀리면 api()가 에러를 던지는데 잡지 않으면 화면이 멈춘 것처럼 보여요
   try {
+    // [뜻/역할] 서버에 로그인을 요청하고 성공하면 내 정보(u)를 받아요 · [문법] api(주소, 'POST', 객체)는 JSON으로 보내요(app.js:42), { email: …, password }에서 password는 password: password 줄임, await는 답이 올 때까지 기다리기 · [작성 이유] 이메일 앞뒤 공백을 지워 실수를 막아요. 서버(auth.js:80)가 맞으면 쿠키 sid를 심어요
     const u = await api('/api/login', 'POST', { email: email.trim(), password });
+    // [뜻/역할] 입력 무대를 "어서 와요, 닉네임" 인사와 이동 링크로 바꿔요 · [문법] 백틱 템플릿 리터럴 안에 ${ }로 값 넣기, next가 '/'면 '전시관으로' 아니면 '보던 곳으로'(삼항 연산자) · [작성 이유] 닉네임은 사용자가 정한 글자라 esc()로 감싸야 innerHTML에 넣어도 XSS 해킹이 안 돼요
     $('#step').innerHTML = `<div class="auth-done"><p class="t">어서 와요, ${esc(u.nickname)}</p><a href="${esc(next)}">${next === '/' ? '전시관으로' : '보던 곳으로'} <span aria-hidden="true">→</span></a></div>`;
+    // [뜻/역할] 방금 그린 이동 링크에 키보드 초점을 줘요 · [문법] .focus() · [작성 이유] 엔터 한 번만 더 누르면 바로 이동해요
     $('.auth-done a').focus();
+  // [뜻/역할] 로그인에 실패하면 2단계(비밀번호, 번호 1)로 돌아가 서버 문구를 보여 줘요 · [문법] catch (err)로 에러 받기, flow.goTo(번호, 문구)는 app.js:215 · [작성 이유] 서버는 보안상 이메일·비밀번호 중 무엇이 틀렸는지 안 알려 줘서(auth.js:83) 흔한 비밀번호 오타를 바로 고치게 해요
   } catch (err) { flow.goTo(1, err.message); }
+// [뜻/역할] 완료 함수와 stepForm( 호출을 함께 닫아요 · [문법] } 함수 끝, ) 호출 끝, ; 문장 끝 · [작성 이유] 괄호 짝이 맞아야 문법 에러가 안 나요
 });
+// [뜻/역할] 바로 아래 줄은 이 페이지 전용 스크립트를 닫는 태그예요 · [문법] script 닫는 태그 · [작성 이유] 여기까지가 자바스크립트예요
 </script>
+<!-- [뜻/역할] 본문을 닫아요 · [문법] 닫는 태그 · [작성 이유] 위에서 연 body의 짝이에요 -->
 </body>
+<!-- [뜻/역할] HTML 문서 전체를 닫아요 · [문법] 닫는 태그 · [작성 이유] 맨 처음 연 html의 짝이에요 -->
 </html>

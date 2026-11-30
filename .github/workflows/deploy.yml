@@ -1,25 +1,48 @@
 # main 브랜치에 들어오면 Cloudflare에 자동 배포한다.
 # 필요한 것: 저장소 Settings → Secrets → CLOUDFLARE_API_TOKEN (docs/DEPLOY.md 참고)
+# [뜻/역할] 워크플로 이름 [문법] 키: 값 [작성 이유] Actions 탭에서 배포 기록만 모아 보려고요
 name: Deploy
+# [뜻/역할] 실행 조건 목록 [문법] 자식을 가진 키 [작성 이유] 필수 키예요
 on:
+  # [뜻/역할] push될 때 실행 [문법] on의 자식 [작성 이유] PR을 main에 합치는 것도 main으로의 push예요
   push:
+    # [뜻/역할] main 브랜치만 [문법] 한 줄 목록 [작성 이유] dev는 시험용이라 실제 서비스엔 main만 나가요
     branches: [main]
+  # [뜻/역할] Actions 탭의 Run workflow 버튼으로 수동 실행 [문법] 값 없음 = 입력 없는 버튼 [작성 이유] 코드 변경 없이 다시 배포할 때 써요(토큰 등록 직후 등)
   workflow_dispatch:
+# [뜻/역할] 배포를 한 줄로 세워 동시에 두 개가 돌지 않게 [문법] concurrency: 그룹이름 [작성 이유] 두 배포가 겹쳐 DB 변경·옛 코드 덮어쓰기가 꼬이는 걸 막아요
 concurrency: deploy
+# [뜻/역할] job 목록 [문법] 최상위 키 [작성 이유] 필수 부분이에요
 jobs:
+  # [뜻/역할] deploy라는 job [문법] job 이름 [작성 이유] 화면에 'Deploy / deploy'로 보여요
   deploy:
+    # [뜻/역할] 최신 우분투 러너 [문법] 러너 이름 [작성 이유] CI와 같은 환경이라 결과 차이를 줄여요
     runs-on: ubuntu-latest
+    # [뜻/역할] 단계 목록 [문법] 위에서부터 순서대로 실행 [작성 이유] 테스트가 실패하면 배포 단계까지 가지 않아요
     steps:
+      # [뜻/역할] 코드 내려받기 [문법] 공식 액션 [작성 이유] 배포할 코드가 러너에 있어야 해요
       - uses: actions/checkout@v5
+      # [뜻/역할] Node.js 설치 액션 [문법] 공식 액션 [작성 이유] wrangler가 Node로 돌아요
       - uses: actions/setup-node@v5
+        # [뜻/역할] 설치 설정 시작 [문법] with: [작성 이유] 버전·캐시를 정해요
         with:
+          # [뜻/역할] Node 22 [문법] 숫자 값 [작성 이유] ci.yml과 같은 버전으로 맞춰요
           node-version: 22
+          # [뜻/역할] npm 캐시 [문법] cache: npm [작성 이유] 설치 시간을 줄여요
           cache: npm
+      # [뜻/역할] 잠금 파일 그대로 설치 [문법] run: npm ci [작성 이유] 배포에 쓰는 wrangler 버전을 내 컴퓨터·CI와 똑같이 맞춰요
       - run: npm ci
+      # [뜻/역할] 배포 직전에 75개 테스트를 다시 실행 [문법] run: npm test [작성 이유] Deploy는 CI 결과를 기다리지 않아서, 깨진 코드가 배포되지 않게 여기서 한 번 더 막아요
       - run: npm test
+      # [뜻/역할] 단계에 이름 붙이기 [문법] - name: 으로 단계 시작, run·env는 아래 같은 깊이 [작성 이유] 로그에서 어디서 실패했는지 한글 이름으로 바로 보여요
       - name: DB 표 업데이트 + 배포
+        # [뜻/역할] npm run deploy = 원격 D1 마이그레이션(db:remote) 다음 wrangler deploy [문법] package.json의 && 순서 [작성 이유] DB를 먼저 바꾸고 코드를 올려야 새 열을 쓰는 코드가 안 깨져요
         run: npm run deploy
+        # [뜻/역할] 이 단계에만 쓸 환경 변수 [문법] env: [작성 이유] 토큰을 필요한 단계에만 넣어 노출을 줄여요
         env:
+          # [뜻/역할] 저장소 Secrets의 Cloudflare 토큰을 넣어요 [문법] secrets.이름 표현식(등록 안 돼 있으면 빈 값) [작성 이유] 러너는 브라우저 로그인을 못 해서 토큰이 필요해요. 2026-11 기준 미등록이라 Deploy가 실패하고 있어요(docs/DEPLOY.md 참고)
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # [뜻/역할] 배포할 Cloudflare 계정 번호 [문법] 문자열 값 [작성 이유] 계정 ID는 비밀번호가 아니라 그대로 적어도 돼요(토큰이 있어야만 쓸 수 있어요)
           CLOUDFLARE_ACCOUNT_ID: 205c97c5fc1c85620f45728d643b0235
+          # [뜻/역할] CI=1 환경 변수 [문법] 따옴표로 문자열 "1" [작성 이유] 도구가 사람 없는 자동 환경으로 알고 확인 질문을 띄우지 않게 하려는 거예요
           CI: "1"

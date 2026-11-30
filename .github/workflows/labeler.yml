@@ -1,11 +1,21 @@
 # PR이 바꾼 폴더를 보고 frontend / backend / docs 라벨을 자동으로 붙인다.
+# [뜻/역할] 워크플로 이름 [문법] 키: 값 [작성 이유] Actions 탭에서 구분하려고요
 name: Label PR
+# [뜻/역할] PR 사건에 실행하되 기준 브랜치 설정·권한으로 실행 [문법] on: 사건이름 한 줄 꼴 [작성 이유] 포크 PR에도 라벨을 붙이려면 쓰기 권한이 필요해요. PR 코드를 내려받아 실행하지 않아서 안전해요
 on: pull_request_target
+# [뜻/역할] 자동 토큰 권한 목록 [문법] 적지 않은 권한은 모두 꺼져요 [작성 이유] 꼭 필요한 권한만 주는 최소 권한 원칙이에요
 permissions:
+  # [뜻/역할] 저장소 내용은 읽기만 [문법] 권한: read [작성 이유] 규칙 파일(.github/labeler.yml)은 읽어야 해요
   contents: read
+  # [뜻/역할] PR에 쓰기(라벨 붙이기) 허용 [문법] 권한: write [작성 이유] 라벨 붙이기가 유일한 일이라 이것만 열었어요
   pull-requests: write
+# [뜻/역할] job 목록 [문법] 최상위 키 [작성 이유] 필수 부분이에요
 jobs:
+  # [뜻/역할] label이라는 job [문법] job 이름 [작성 이유] 화면에 'Label PR / label'로 보여요
   label:
+    # [뜻/역할] 최신 우분투 러너 [문법] 러너 이름 [작성 이유] 빠르고 무료예요(실행 약 10초)
     runs-on: ubuntu-latest
+    # [뜻/역할] 단계 목록 [문법] 단계가 하나여도 steps 안에 적어요 [작성 이유] 워크플로 형식이에요
     steps:
+      # [뜻/역할] 공식 라벨러 실행: .github/labeler.yml 규칙과 바뀐 파일을 비교해 라벨을 붙여요 [문법] with가 없으면 기본값 사용 [작성 이유] 규칙 문법(changed-files)이 v5 문법이라 버전을 고정했어요
       - uses: actions/labeler@v5

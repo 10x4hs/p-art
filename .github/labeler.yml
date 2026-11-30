@@ -1,12 +1,26 @@
+# [파일 개요] PR에서 바뀐 파일 경로를 보고 붙일 라벨 규칙표예요(.github/workflows/labeler.yml이 읽어요). 라벨마다 따로 판단해서 여러 라벨이 함께 붙을 수 있어요.
+# [뜻/역할] frontend 라벨 규칙 [문법] 최상위 키 = 라벨 이름 [작성 이유] 화면 담당자가 볼 PR을 표시해요
 frontend:
+  # [뜻/역할] '바뀐 파일' 기준 조건 하나 [문법] 목록 칸(-) 안의 changed-files(labeler v5 형식) [작성 이유] v5는 라벨마다 조건 목록을 받아요
   - changed-files:
+      # [뜻/역할] frontend/ 안 파일이 하나라도 바뀌면 참 [문법] ** 는 모든 하위 폴더 [작성 이유] 깊은 폴더(frontend/js 등)도 다 잡으려고요
       - any-glob-to-any-file: ['frontend/**']
+# [뜻/역할] backend 라벨 규칙 [문법] 최상위 키 [작성 이유] 서버 담당자가 볼 PR을 표시해요
 backend:
+  # [뜻/역할] 바뀐 파일 기준 조건 [문법] v5 형식 [작성 이유] 위와 같아요
   - changed-files:
+      # [뜻/역할] backend/ 안 파일, package.json, package-lock.json 중 하나라도 바뀌면 참 [문법] 패턴 3개 목록 [작성 이유] 패키지 버전이 바뀌면 서버 동작에 영향을 줘요
       - any-glob-to-any-file: ['backend/**', 'package.json', 'package-lock.json']
+# [뜻/역할] shared 라벨 규칙 [문법] 최상위 키 [작성 이유] 화면·서버가 같이 쓰는 파일이라 양쪽이 알아야 해요
 shared:
+  # [뜻/역할] 바뀐 파일 기준 조건 [문법] v5 형식 [작성 이유] 위와 같아요
   - changed-files:
+      # [뜻/역할] shared/ 안 파일이 바뀌면 참 [문법] ** 패턴 [작성 이유] 지금은 categories.json뿐이지만 파일이 늘어도 규칙을 안 고쳐도 돼요
       - any-glob-to-any-file: ['shared/**']
+# [뜻/역할] docs 라벨 규칙 [문법] 최상위 키 [작성 이유] 문서만 바뀐 PR을 한눈에 구분해요
 docs:
+  # [뜻/역할] 바뀐 파일 기준 조건 [문법] v5 형식 [작성 이유] 위와 같아요
   - changed-files:
+      # [뜻/역할] docs/ 안 파일 또는 맨 위 폴더의 .md 파일이 바뀌면 참 [문법] *.md의 *는 / 를 못 넘어 맨 위만 해당, 따옴표는 *를 YAML 특수 기호로 읽지 않게 막아요 [작성 이유] 문서는 docs/와 README 같은 맨 위 파일에 있어요
       - any-glob-to-any-file: ['docs/**', '*.md']
+# 참고: scripts/, .github/, wrangler.jsonc 변경은 어느 라벨 규칙에도 해당하지 않아요.
