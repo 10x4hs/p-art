@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>PART — 광고 3 (전시관)</title>
+<!-- 시간 t(초)를 넣으면 그 순간의 화면을 그리는 방식이에요. ?t=12 는 12초 화면만, ?manual 은 자동 재생 없이 render(t)만 써요. -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+:root{--gold:#c9a45c;--amber:#F2B33D;--cream:#efe6d2;--wall:#12302f}
+#W{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#040506;transform-origin:0 0;
+  font-family:"Didot","Bodoni 72","AppleMyungjo","Nanum Myeongjo",serif;color:var(--cream)}
+.sc{position:absolute;inset:0;opacity:0;overflow:hidden}
+.wallbg{background:
+  radial-gradient(ellipse 760px 620px at 50% 44%,rgba(255,214,150,.20),transparent 70%),
+  linear-gradient(to bottom,rgba(0,0,0,.55),transparent 30%,transparent 70%,rgba(0,0,0,.6)),var(--wall)}
+/* 금빛 액자 */
+.fr{position:absolute;padding:24px;background:linear-gradient(135deg,#6f5220,#e2c47a 20%,#8a682a 46%,#f1d999 68%,#6a4c1c);
+  box-shadow:0 46px 90px rgba(0,0,0,.62),0 8px 18px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,240,190,.4),inset 0 0 0 10px rgba(58,38,10,.55),inset 0 0 0 12px rgba(255,230,160,.32)}
+.fr .cv{position:relative;width:100%;height:100%;overflow:hidden;background:#0b0d0e;box-shadow:inset 0 0 0 1px rgba(0,0,0,.7)}
+.fr img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) contrast(1.06) sepia(.16) brightness(.96)}
+.fr .cv::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(115deg,rgba(255,255,255,.10),transparent 28%,transparent 72%,rgba(0,0,0,.28)),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 60px rgba(0,0,0,.45)}
+/* 자막 */
+#cap{position:absolute;left:0;right:0;bottom:176px;text-align:center;font-size:62px;letter-spacing:.02em;text-shadow:0 2px 30px rgba(0,0,0,.9);z-index:20}
+#sub{position:absolute;left:0;right:0;bottom:128px;text-align:center;font-size:27px;letter-spacing:.08em;color:rgba(239,230,210,.72);text-shadow:0 2px 20px rgba(0,0,0,.9);z-index:20}
+/* 화면 전체 효과: 위아래 검은 띠, 가장자리 어둡게, 필름 입자 */
+.bar{position:absolute;left:0;right:0;height:92px;background:#000;z-index:40}
+#vg{position:absolute;inset:0;z-index:30;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 55%,rgba(0,0,0,.62))}
+#gr{position:absolute;inset:-300px;z-index:31;opacity:.11;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+#blk{position:absolute;inset:0;background:#000;z-index:35;opacity:0}
+/* 1·7 장면: 미술관 사진 */
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.08) sepia(.12)}
+.dk{position:absolute;inset:0;background:radial-gradient(ellipse 60% 62% at 56% 46%,rgba(0,0,0,.15),rgba(0,0,0,.86))}
+/* 2 장면: 링크만 있는 액자 */
+#lk{font:26px "SF Mono",ui-monospace,Menlo,monospace;color:rgba(239,230,210,.75);position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+/* 3 장면: 제목 */
+.logo{font-family:"Didot","Bodoni 72",serif;font-weight:700;letter-spacing:-.01em;line-height:1}
+.logo b{color:var(--amber);font-weight:700}
+#tt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#tl{font-size:330px}
+#tr{height:1px;background:var(--gold);width:520px;margin:34px 0 30px;transform-origin:50% 50%}
+#ts{font-size:40px;letter-spacing:.5em;margin-right:-.5em}
+/* 4 장면: 전시관 걷기 */
+#g{perspective:1500px;perspective-origin:50% 46%;background:#030404}
+#gw{position:absolute;left:960px;top:-60px;width:0;height:0;transform-style:preserve-3d;transform-origin:0 500px}
+#wl{position:absolute;left:-1500px;top:-300px;width:8600px;height:1250px;background:
+  linear-gradient(to top,#081212 0 96px,rgba(201,164,92,.5) 96px 98px,transparent 98px),
+  radial-gradient(ellipse 430px 540px at 800px 730px,rgba(255,214,150,.23),transparent 70%) 0 0/1000px 100%,
+  linear-gradient(to bottom,rgba(0,0,0,.6),transparent 34%,transparent 74%,rgba(0,0,0,.5)),var(--wall)}
+#cl{position:absolute;left:-1500px;top:450px;width:8600px;border-top:1px dashed rgba(230,200,130,.16)}
+#fl{position:absolute;left:-1500px;top:950px;width:8600px;height:1700px;transform-origin:50% 0;transform:rotateX(90deg);background:
+  radial-gradient(ellipse 300px 620px at 800px 0,rgba(214,172,96,.26),transparent 70%) 0 0/1000px 100%,
+  linear-gradient(to bottom,#17110c,#060505 60%)}
+.gd{position:absolute;inset:-34px;border:1px dashed rgba(230,200,130,.8)}
+.gd i{position:absolute;left:0;top:-30px;font:normal 15px "SF Mono",ui-monospace,Menlo,monospace;color:rgba(230,200,130,.9);letter-spacing:.05em}
+.gd::before,.gd::after{content:"";position:absolute;width:9px;height:9px;border:1px solid rgba(230,200,130,.9);background:#12302f}
+.gd::before{left:-5px;top:-5px}.gd::after{right:-5px;bottom:-5px}
+.pl{position:absolute;width:320px;padding:14px 18px;background:#e9dfc8;color:#1d1a15;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.pl h4{font-size:22px;font-weight:400;font-family:"AppleMyungjo",serif}
+.pl p{font-size:15px;margin-top:6px;color:#5b5346;font-family:"AppleMyungjo",serif;display:flex;justify-content:space-between}
+.pl s{text-decoration:none;color:#a23b2a;display:inline-block}
+.bn{position:absolute;top:868px;width:640px;height:82px;background:linear-gradient(to bottom,#2a1f16,#0c0908 30%);border-radius:6px 6px 2px 2px;box-shadow:0 30px 40px rgba(0,0,0,.7)}
+/* 5 장면: 자세히 보기 */
+.dt{position:absolute;top:0;width:620px;height:1080px;display:flex;flex-direction:column;justify-content:center}
+.dt em{font-size:48px;color:var(--gold);font-style:italic}
+.dt u{display:block;width:70px;height:1px;background:var(--gold);margin:22px 0 30px;text-decoration:none}
+.dt h3{font-size:84px;font-weight:400;letter-spacing:.01em}
+.dt p{font-size:34px;line-height:1.7;margin-top:30px;color:rgba(239,230,210,.8);white-space:pre-line}
+/* 6 장면: 작품 설명 카드 */
+#pc{position:absolute;left:460px;top:228px;width:1000px;height:600px;background:#ece3cf;color:#1c1a16;padding:58px 72px;box-shadow:0 50px 110px rgba(0,0,0,.7),0 6px 14px rgba(0,0,0,.4)}
+#pc .logo{font-size:86px;color:#1c1a16}#pc .logo b{color:#b07a12}
+#pc .yr{font-size:27px;color:#5b5346;margin-top:10px;font-style:italic}
+#pc hr{border:0;border-top:1px solid #1c1a16;margin:28px 0 14px;opacity:.5}
+#pc dl{display:grid;grid-template-columns:170px 1fr;row-gap:20px;font-size:30px;margin-top:26px}
+#pc dt{color:#857a66;font-size:24px;padding-top:5px;letter-spacing:.1em}
+/* 7 장면: 마무리 */
+#en{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#en .logo{font-size:250px;text-shadow:0 10px 60px rgba(0,0,0,.8)}
+#en p{font-size:34px;letter-spacing:.14em;margin-top:38px;text-shadow:0 2px 20px #000}
+#en a{font-size:30px;letter-spacing:.12em;margin-top:26px;color:var(--gold);text-shadow:0 2px 20px #000}
+</style>
+<div id="W">
+  <div class="sc" id="s1"><img class="ph" id="p1" src="../../frontend/img/hero.jpg"><div class="dk"></div></div>
+  <div class="sc wallbg" id="s2"><div class="fr" id="f2" style="left:540px;top:236px;width:840px;height:540px"><div class="cv"><div id="lk"></div></div></div></div>
+  <div class="sc" id="s3" style="background:radial-gradient(ellipse 50% 55% at 50% 48%,#12302f,#040506 75%)"><div id="tt"><div class="logo" id="tl">P<b>ART</b></div><div id="tr"></div><div id="ts">학생 작품 전시관</div></div></div>
+  <div class="sc" id="g"><div id="gw"><div id="wl"></div><div id="cl"></div><div id="fl"></div></div></div>
+  <div class="sc wallbg" id="s5"></div>
+  <div class="sc wallbg" id="s6"><div id="pc"><div class="logo">P<b>ART</b></div><div class="yr">2026, 웹 위에 건 전시</div><hr>
+    <dl><dt>만든 사람</dt><dd>고등학생 네 명</dd><dt>재료</dt><dd>순수 JavaScript, Cloudflare Workers · D1 · R2</dd><dt>크기</dt><dd>코드 3,000줄 · PR 27번 · 자동 테스트 75개</dd><dt>운영</dt><dd>서버 없이, 무료로, 누구에게나</dd></dl></div></div>
+  <div class="sc" id="s7"><img class="ph" id="p7" src="../../frontend/img/hero.jpg"><div class="dk" id="d7"></div><div id="d8" style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(4,10,10,.9),rgba(0,0,0,.72));opacity:0"></div>
+    <div id="en"><div class="logo">P<b>ART</b></div><p>자신만의 작품을 만든 사람들의 작은 발자취</p><a>p-art.swx2.workers.dev</a></div></div>
+  <div id="cap"></div><div id="sub"></div>
+  <div id="vg"></div><div id="gr"></div><div id="blk"></div>
+  <div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const sm=x=>{x=cl(x);return x*x*(3-2*x)};          // 부드럽게 시작하고 끝나는 곡선
+const eo=x=>1-Math.pow(1-cl(x),3);                 // 빠르게 시작해 천천히 멈추는 곡선
+const fade=(t,a,b,fi=.8,fo=.8)=>sm((t-a)/fi)*sm((b-t)/fo);
+const IMG='../../frontend/img/',MED='../slides/media/';
+
+// 전시관에 걸 액자들: [너비, 높이, 사진, 제목, 설명, 응원 수]
+const WORKS=[[640,440,IMG+'step1.jpg','작품 걸기','사진 · 링크 · 한 줄 소개',12],[420,560,IMG+'step2.jpg','스케치에서 작품으로','2학년 · 기획',8],
+ [700,460,MED+'works.jpg','전시관','학년과 분야로 둘러보기',21],[440,580,IMG+'hero.jpg','친구들의 작품','한 곳에 모아 보기',17],
+ [660,440,IMG+'step3.jpg','응원','한 사람, 한 번',30],[460,600,MED+'home.jpg','방명록','누구에게나 열린 한마디',9]];
+const gw=$('#gw');
+WORKS.forEach((w,i)=>{const x=300+i*1000,[fw,fh]=w;
+  const f=document.createElement('div');f.className='fr';f.style.cssText=`left:${x-fw/2-24}px;top:${450-fh/2-24}px;width:${fw+48}px;height:${fh+48}px`;
+  f.innerHTML=`<div class="cv"><img src="${w[2]}"></div><div class="gd"><i>${fw} × ${fh}</i></div>`;gw.appendChild(f);
+  const p=document.createElement('div');p.className='pl';p.style.cssText=`left:${x-160}px;top:${450+fh/2+24+40}px`;
+  p.innerHTML=`<h4>${w[3]}</h4><p><span>${w[4]}</span><span><s>♥</s> <b></b></span></p>`;gw.appendChild(p);
+  w.el=f;w.pl=p;w.x=x});
+[1250,3750].forEach(x=>{const b=document.createElement('div');b.className='bn';b.style.left=x+'px';b.style.transform='translateZ(560px)';gw.appendChild(b)});
+
+// 자세히 보기 3장면
+const DET=[['I','작품 걸기','사진 다섯 장, 체험 링크,\n한 줄 소개면 충분해요.',IMG+'step2.jpg'],
+ ['II','응원과 방명록','응원은 한 사람, 한 번.\n방명록은 누구에게나 열려 있어요.',IMG+'step3.jpg'],
+ ['III','안전한 전시','학번과 실명은 본인만 봐요.\n신고 세 번이면 자동으로 가려져요.',IMG+'step1.jpg']];
+DET.forEach((d,i)=>{const R=i%2,box=document.createElement('div');box.style.cssText='position:absolute;inset:0;opacity:0';
+  box.innerHTML=`<div class="fr" style="left:${R?930:190}px;top:246px;width:800px;height:570px"><div class="cv"><img src="${d[3]}"></div></div>
+   <div class="dt" style="left:${R?200:1110}px"><em>${d[0]}</em><u></u><h3>${d[1]}</h3><p>${d[2]}</p></div>`;
+  $('#s5').appendChild(box);d.el=box;d.fr=box.querySelector('.fr');d.tx=[...box.querySelector('.dt').children]});
+
+const CAPS=[[.9,3.8,'며칠을 들여 만든 수행평가.'],[4.4,7.7,'제출은, 링크 한 줄이었어요.'],[8.7,11.5,'그리고, 잊혀요.'],
+ [16.6,19.8,'걸고,','사진과 링크, 한 줄 소개면 작품이 걸려요'],[20.3,23.8,'둘러보고,','학년과 분야로 찾아보는 친구들의 작품'],
+ [24.3,27.5,'응원해요.','한 사람 한 번의 응원, 그리고 방명록'],[44.7,47.6,'링크 말고, 작품으로.']];
+const LINK='https://my-project.vercel.app';
+const S={s1:$('#s1'),s2:$('#s2'),s3:$('#s3'),g:$('#g'),s5:$('#s5'),s6:$('#s6'),s7:$('#s7')};
+const DUR=52;
+
+function render(t){
+  const o=(el,a,b,fi=.9,fo=.9)=>{const v=fade(t,a-fi/2,b+fo/2,fi,fo);el.style.opacity=v;return v>0};
+  // 1) 미술관 사진으로 시작: 어두운 데서 천천히 다가가요
+  if(o(S.s1,.2,8,1.6,.9)){$('#p1').style.transform=`scale(${1.04+.1*t/8}) translate(${-8*t/8}px,0)`}
+  // 2) 빈 액자 안에 링크 한 줄, 그리고 불이 꺼져요
+  if(o(S.s2,8,12,.9,.5)){const k=t-8;$('#lk').textContent=LINK.slice(0,Math.floor(cl(k/1.2)*LINK.length))+(Math.floor(t*2)%2?'▏':'');
+    $('#f2').style.transform=`scale(${1+.035*k/4})`;S.s2.style.filter=`brightness(${1-.8*sm((k-2.2)/1.6)})`}
+  // 3) 제목
+  if(o(S.s3,12,16,.5,.9)){const k=t-12;$('#tl').style.cssText=`opacity:${sm(k/1.2)};transform:scale(${1.08-.08*eo(k/3.5)});letter-spacing:${.06-.07*eo(k/2.6)}em`;
+    $('#tr').style.transform=`scaleX(${eo((k-.8)/1.4)})`;$('#ts').style.opacity=sm((k-1.3)/1)}
+  // 4) 전시관을 걸으며 지나가요. 가까워진 액자는 색이 살아나요
+  if(o(S.g,16,28,.9,.9)){const k=cl((t-15.5)/13),cam=-260+5300*(k*.86+.14*sm(k));
+    gw.style.transform=`translateZ(${-140+90*k}px) rotateY(17deg) translateX(${-cam}px)`;
+    WORKS.forEach(w=>{const d=w.x-cam,p=sm(1-(d-250)/750),img=w.el.querySelector('img');
+      img.style.filter=`grayscale(${1-p}) saturate(.9) contrast(1.06) sepia(${.16+.3*(1-p)}) brightness(${.45+.51*p})`;
+      w.el.querySelector('.gd').style.opacity=cl((d-520)/420);
+      const hit=t>24.3&&d<-60;w.pl.querySelector('b').textContent=w[5]+(hit?1:0);
+      w.pl.querySelector('s').style.transform=`scale(${1+(hit?.9*Math.exp(-(-60-d)/160):0)})`})}
+  // 5) 자세히 보기 세 가지
+  if(o(S.s5,28,40,.8,.8)){DET.forEach((d,i)=>{const a=28+i*4,v=fade(t,a-.35,a+4.35,.7,.7);d.el.style.opacity=v;if(!v)return;const k=t-a;
+      d.fr.style.transform=`scale(${1+.045*k/4})`;d.fr.querySelector('img').style.transform=`scale(${1.12-.06*k/4})`;
+      d.tx.forEach((e,j)=>{const q=eo((k-.25-j*.22)/.9);e.style.opacity=q;e.style.transform=j==1?`scaleX(${q})`:`translateY(${(1-q)*16}px)`;if(j==1)e.style.transformOrigin='0 50%'})})}
+  // 6) 이 프로젝트를 작품 설명 카드처럼
+  if(o(S.s6,40,44,.8,.8)){const k=t-40;$('#pc').style.transform=`scale(${.985+.03*k/4})`;
+    [...$('#pc dl').children].forEach((e,j)=>{e.style.opacity=sm((k-.5-Math.floor(j/2)*.45)/.7)})}
+  // 7) 마무리: 뒤로 물러나며 전시관 전체를 봐요
+  if(o(S.s7,44,53,.9,.1)){const k=t-44;$('#p7').style.transform=`scale(${1.2-.15*sm(k/8)})`;
+    const e=sm((k-3.9)/1.2);$('#en').style.opacity=e;$('#en').style.transform=`scale(${1.04-.04*eo((k-3.9)/3)})`;$('#d8').style.opacity=e}
+  // 자막
+  let c=null;for(const x of CAPS)if(t>=x[0]-.1&&t<=x[1]+.1)c=x;
+  const cv=c?fade(t,c[0],c[1],.7,.6):0,rise=c?(1-eo((t-c[0])/.9))*12:0;
+  $('#cap').textContent=c?c[2]:'';$('#cap').style.cssText=`opacity:${cv};transform:translateY(${rise}px)`;
+  $('#sub').textContent=c&&c[3]?c[3]:'';$('#sub').style.opacity=c?fade(t,c[0]+.35,c[1],.7,.6):0;
+  // 필름 입자는 프레임마다 자리를 바꾸고, 끝에서는 검게 닫아요
+  const f=Math.floor(t*30);$('#gr').style.transform=`translate(${(f*73)%300-150}px,${(f*131)%300-150}px)`;
+  $('#blk').style.opacity=sm((t-50.6)/1.3);
+}
+window.render=render;
+const q=new URLSearchParams(location.search),W=$('#W');
+const fit=()=>{W.style.transform=`scale(${Math.min(innerWidth/1920,innerHeight/1080)})`};fit();addEventListener('resize',fit);
+if(q.has('t'))render(+q.get('t'));
+else if(q.has('manual'))render(0);
+else{const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)})()}
+</script>
+</html>

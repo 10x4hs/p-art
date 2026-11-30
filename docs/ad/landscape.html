@@ -1,0 +1,318 @@
+<!doctype html>
+<!-- ==========================================================================
+  [파일 개요] PART 소개 광고(가로 16:9, 1920×1080, 47초)예요. 시간(t)만으로 모든 장면이 그려져요.
+  - 보기: 브라우저로 열면 자동 재생돼요. 주소 끝에 ?t=20 을 붙이면 20초 장면 한 장만 보여요.
+  - 장면: 1 후킹 → 2 흩어지는 말 → 3 PART 등장 → 4~6 핵심 기능 3선 → 7 만든 방법 → 8 숫자 → 9 작품 카드 → 10 로고
+  - 영상 파일 part-ad-long.mp4는 이 페이지를 Playwright로 녹화하고 ffmpeg로 만든 소리를 입힌 결과예요.
+=========================================================================== -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PART 광고 (가로)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{display:grid;place-items:center;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+#frame{position:relative;width:1920px;height:1080px;transform-origin:center;background:#08080A;overflow:hidden;color:#F5F2EA}
+.mono{font-family:"SF Mono",ui-monospace,Menlo,monospace}
+.glow{position:absolute;border-radius:50%;pointer-events:none;will-change:transform,opacity}
+#g1{left:900px;top:380px;width:1400px;height:1000px;background:radial-gradient(closest-side,rgba(242,140,40,.55),rgba(214,70,20,.2) 55%,transparent)}
+#g2{left:-300px;top:-380px;width:1100px;height:800px;background:radial-gradient(closest-side,rgba(255,200,90,.3),transparent)}
+#grain{position:absolute;inset:-100px;opacity:.06;mix-blend-mode:overlay;pointer-events:none;z-index:9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sn{position:absolute;inset:0;display:none}
+.tx{position:absolute;font-weight:700;letter-spacing:-.04em;line-height:1.12;will-change:transform,opacity,filter;white-space:nowrap}
+.am{color:#F2B33D}
+.lk{display:inline-block;font-family:"SF Mono",ui-monospace,Menlo,monospace;font-weight:600;font-size:.8em;letter-spacing:-.02em;color:#F2B33D;border:3px solid #F2B33D;border-radius:18px;padding:.02em .3em .08em}
+.fc{position:absolute;font:500 30px "SF Mono",ui-monospace,Menlo,monospace;color:#CFC8B8;border:1.5px solid rgba(255,255,255,.22);border-radius:12px;padding:8px 18px;white-space:nowrap}
+/* S3 */
+#amber{position:absolute;inset:0;background:#F2B33D;will-change:clip-path}
+#s3 .big{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:400px;font-weight:800;letter-spacing:-.07em;line-height:1;color:#0A0A0C}
+#s3 .big span{display:inline-block;will-change:transform,opacity}
+#s3 .sub{position:absolute;left:0;right:0;top:700px;text-align:center;font-size:92px;font-weight:700;letter-spacing:-.04em;color:#0A0A0C}
+#s3 .tag{position:absolute;left:50%;top:880px;translate:-50% 0;font:600 34px "SF Mono",ui-monospace,Menlo,monospace;color:#F2B33D;background:#0A0A0C;padding:14px 30px;border-radius:12px;white-space:nowrap}
+/* S4~6 공통 */
+.num{position:absolute;left:130px;top:90px;font-size:300px;font-weight:800;letter-spacing:-.06em;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(245,242,234,.32);will-change:transform,opacity}
+.kick{position:absolute;left:140px;top:60px;font:600 28px "SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#F2B33D}
+.ft{position:absolute;left:140px;top:400px;font-size:132px;font-weight:800;letter-spacing:-.05em;line-height:1.08;will-change:transform,opacity,filter;white-space:nowrap}
+.fd{position:absolute;left:140px;top:740px;width:660px;font-size:44px;line-height:1.5;color:#CFC8B8;font-weight:500;letter-spacing:-.02em;will-change:transform,opacity}
+.mw{position:absolute;left:860px;top:150px;width:940px;height:790px;border-radius:36px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.2);box-shadow:0 60px 140px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.18);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);overflow:hidden;will-change:transform,opacity}
+.mw .bar{display:flex;gap:12px;align-items:center;height:76px;padding:0 30px;border-bottom:1px solid rgba(255,255,255,.14)}
+.mw .bar i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.28)}
+.mw .bar b{margin-left:16px;font:500 24px "SF Mono",ui-monospace,Menlo,monospace;color:#A9A290;font-weight:500}
+.mw .body{padding:34px 40px}
+.fl{font-size:26px;font-weight:600;color:#A9A290;margin:20px 0 10px}
+.fi{height:78px;border-radius:16px;border:2px solid rgba(255,255,255,.24);background:rgba(0,0,0,.28);display:flex;align-items:center;padding:0 26px;font-size:36px;font-weight:600}
+.fi.focus{border-color:#F2B33D;box-shadow:0 0 0 6px rgba(242,179,61,.18)}
+.caret{display:inline-block;width:3px;height:44px;background:#F2B33D;margin-left:3px;vertical-align:-9px}
+.drop{position:relative;height:150px;border-radius:16px;border:3px dashed rgba(255,255,255,.26);display:flex;align-items:center;gap:16px;padding:0 16px}
+.drop .dh{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;color:#8F897A}
+.drop img{width:190px;height:116px;object-fit:cover;object-position:top;border-radius:12px;border:2px solid rgba(255,255,255,.22);opacity:0}
+.chips{display:flex;gap:14px}
+.chip{padding:12px 26px;border-radius:99px;border:2px solid rgba(255,255,255,.26);font-size:30px;font-weight:600;color:#E6DFCF}
+.chip.on{background:#F2B33D;border-color:#F2B33D;color:#17130a}
+.pub{position:absolute;right:40px;bottom:36px;height:92px;padding:0 54px;border-radius:20px;background:#F2B33D;color:#17130a;font-size:38px;font-weight:800;display:flex;align-items:center}
+.toast{position:absolute;left:50%;bottom:150px;translate:-50% 0;background:#F5F2EA;color:#0A0A0C;font-size:38px;font-weight:700;padding:20px 44px;border-radius:99px;white-space:nowrap;will-change:transform,opacity}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.cd{position:relative;border-radius:24px;overflow:hidden;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.16);transition:none}
+.cd img{display:block;width:100%;height:150px;object-fit:cover;object-position:top}
+.cd b{display:block;font-size:32px;font-weight:700;padding:14px 22px 4px}
+.cd span{display:block;font-size:24px;color:#BDB6A6;padding:0 22px 16px}
+.cd .hr{position:absolute;right:18px;bottom:14px;font-size:30px;font-weight:700;color:#CFC7B4}
+.gb{margin-top:20px;border-radius:20px;border:2px solid rgba(255,255,255,.16);padding:18px 26px;font-size:30px;color:#E6DFCF;height:84px;display:flex;align-items:center}
+.gb small{font-size:22px;color:#8F897A;margin-right:16px}
+#cur{position:absolute;width:64px;height:64px;z-index:8;will-change:transform,opacity;display:none}
+#cur svg{filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+#ring{position:absolute;left:-18px;top:-18px;width:64px;height:64px;border-radius:50%;border:4px solid #F2B33D;opacity:0}
+/* S6 안전 */
+.row3{display:flex;flex-direction:column;gap:22px;padding:26px 34px}
+.sf{position:relative;height:200px;border-radius:26px;background:rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.16);padding:26px 34px;overflow:hidden;will-change:transform,opacity}
+.sf h5{font-size:40px;font-weight:800;letter-spacing:-.03em}
+.sf p{font-size:28px;color:#BDB6A6;margin-top:8px}
+.sf .vis{position:absolute;right:30px;top:0;bottom:0;display:flex;align-items:center;gap:14px;font-size:34px;font-weight:700}
+.dot{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.3);transition:none}
+.dot.on{background:#FF6B6B;border-color:#FF6B6B}
+.blur{filter:blur(9px)}
+/* S7 */
+#s7 svg{position:absolute;inset:0}
+.nd{position:absolute;width:300px;height:140px;border-radius:26px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.22);display:grid;place-items:center;text-align:center;will-change:transform,opacity}
+.nd b{display:block;font-size:44px;font-weight:800;letter-spacing:-.03em}
+.nd span{display:block;font:500 24px "SF Mono",ui-monospace,Menlo,monospace;color:#A9A290;margin-top:4px}
+.nd.hot{background:#F2B33D;border-color:#F2B33D;color:#17130a}
+.nd.hot span{color:#5a4510}
+/* S8 */
+.big4{position:absolute;width:780px;text-align:left}
+.big4 b{display:block;font-size:170px;font-weight:800;letter-spacing:-.07em;line-height:1;font-variant-numeric:tabular-nums}
+.big4 b small{font-size:80px;color:#F2B33D;letter-spacing:-.02em;margin-left:6px}
+.big4 span{display:block;font-size:42px;font-weight:600;color:#CFC8B8;margin-top:14px;letter-spacing:-.02em}
+/* S9 */
+.fz{position:absolute;width:420px;height:300px;border-radius:24px;overflow:hidden;border:2px solid rgba(255,255,255,.2);box-shadow:0 40px 100px rgba(0,0,0,.5);will-change:transform,opacity}
+.fz img{width:100%;height:100%;object-fit:cover;object-position:top}
+/* S10 */
+#logo{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:420px;font-weight:800;letter-spacing:-.07em;line-height:1;will-change:transform,opacity,filter}
+#logo span{color:#F2B33D}
+</style>
+</head>
+<body>
+<div id="frame">
+  <div class="glow" id="g1"></div><div class="glow" id="g2"></div>
+
+  <!-- 1 후킹 -->
+  <div class="sn" id="s1">
+    <div class="tx" id="s1a" style="left:160px;top:290px;font-size:110px">수행평가, 며칠을 만들었는데</div>
+    <div class="tx" id="s1b" style="left:160px;top:450px;font-size:110px">제출은 <span class="lk">링크 한 줄</span></div>
+    <div class="tx" id="s1c" style="left:160px;top:640px;font-size:110px;color:#8F897A">그리고, 끝.</div>
+    <div class="fc" style="left:1150px;top:140px">https://bit.ly/reaction-game</div>
+    <div class="fc" style="left:1400px;top:330px">https://replit.com/@…/quiz</div>
+    <div class="fc" style="left:1050px;top:560px">https://my-first-site.glitch.me</div>
+    <div class="fc" style="left:1380px;top:760px">https://docs.google.com/…</div>
+    <div class="fc" style="left:1130px;top:900px">https://…</div>
+  </div>
+
+  <!-- 2 흩어지는 말 -->
+  <div class="sn" id="s2">
+    <div class="tx sc2" style="left:140px;top:170px;font-size:68px">다시 열어 볼 방법이 없고</div>
+    <div class="tx sc2" style="left:930px;top:130px;font-size:56px;color:#CFC8B8">어디 뒀는지 잊어버리고</div>
+    <div class="tx sc2" style="left:1180px;top:340px;font-size:72px">친구는 볼 수도 없고</div>
+    <div class="tx sc2" style="left:200px;top:520px;font-size:60px;color:#CFC8B8">만든 사람만 아는 링크</div>
+    <div class="tx sc2" style="left:760px;top:620px;font-size:80px">제출함 속 28개 중 하나</div>
+    <div class="tx sc2" style="left:1120px;top:820px;font-size:60px;color:#CFC8B8">며칠의 결과물이, 링크 하나로</div>
+    <div class="tx" id="s2z" style="left:0;right:0;top:400px;text-align:center;font-size:170px;font-weight:800">그래서,</div>
+  </div>
+
+  <!-- 3 PART 등장 -->
+  <div class="sn" id="s3">
+    <div id="amber"></div>
+    <div class="big" id="s3big"><span>P</span><span>A</span><span>R</span><span>T</span></div>
+    <div class="sub" id="s3sub">링크를 <u style="text-decoration-thickness:8px;text-underline-offset:10px">작품처럼</u>.</div>
+    <div class="tag" id="s3tag">학생 작품 전시관 · p-art.swx2.workers.dev</div>
+  </div>
+
+  <!-- 4 작품 걸기 -->
+  <div class="sn" id="s4">
+    <div class="kick">핵심 기능 3선</div>
+    <div class="num" id="s4n">01</div>
+    <div class="ft" id="s4t">작품<br>걸기</div>
+    <div class="fd" id="s4d">링크에 사진과 설명을 붙이면,<br>전시 페이지가 돼요.</div>
+    <div class="mw" id="s4w"><div class="bar"><i></i><i></i><i></i><b>p-art.swx2.workers.dev/edit</b></div>
+      <div class="body">
+        <p class="fl" style="margin-top:0">작품 제목</p><div class="fi" id="s4f"><span id="s4x"></span><i class="caret" id="s4c"></i></div>
+        <p class="fl">화면 사진 · 최대 5장</p><div class="drop" id="s4d2"><span class="dh" id="s4dh">사진을 끌어다 놓아요</span><img src="../slides/media/hero.jpg" alt=""><img src="../slides/media/wall-works.jpg" alt=""><img src="../slides/media/wall-home.jpg" alt=""></div>
+        <p class="fl">분야</p><div class="chips"><span class="chip">웹페이지</span><span class="chip">게임</span><span class="chip" id="s4ch">도구</span><span class="chip">공부</span></div>
+        <div class="pub" id="s4p">작품 걸기</div>
+      </div>
+      <div class="toast" id="s4ts">작품을 걸었어요 ✓</div>
+    </div>
+  </div>
+
+  <!-- 5 둘러보고 응원 -->
+  <div class="sn" id="s5">
+    <div class="kick">핵심 기능 3선</div>
+    <div class="num" id="s5n">02</div>
+    <div class="ft" id="s5t">둘러보고<br>응원</div>
+    <div class="fd" id="s5d">분야로 골라 보고,<br>마음에 들면 하트를 눌러요.</div>
+    <div class="mw" id="s5w"><div class="bar"><i></i><i></i><i></i><b>p-art.swx2.workers.dev/works</b></div>
+      <div class="body" style="padding-top:26px">
+        <div class="chips"><span class="chip on" id="s5a">전체</span><span class="chip">웹페이지</span><span class="chip" id="s5g">게임</span><span class="chip">도구</span></div>
+        <div class="grid">
+          <div class="cd" data-c="g"><img src="../slides/media/hero.jpg" alt=""><b>반응 속도 게임</b><span>게임 · 2학년</span><i class="hr" id="s5h">♥ 12</i></div>
+          <div class="cd" data-c="w"><img src="../slides/media/wall-works.jpg" alt=""><b>미술관 소개</b><span>웹페이지</span><i class="hr">♥ 8</i></div>
+          <div class="cd" data-c="g"><img src="../slides/media/wall-signup.jpg" alt=""><b>단어 맞히기</b><span>게임</span><i class="hr">♥ 21</i></div>
+          <div class="cd" data-c="t"><img src="../slides/media/wall-home.jpg" alt=""><b>시간표 도우미</b><span>도구</span><i class="hr">♥ 5</i></div>
+        </div>
+        <div class="gb"><small>방명록</small><span id="s5b"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 안전 -->
+  <div class="sn" id="s6">
+    <div class="kick">핵심 기능 3선</div>
+    <div class="num" id="s6n">03</div>
+    <div class="ft" id="s6t">안전하게<br>지키기</div>
+    <div class="fd" id="s6d">학교 서비스라서,<br>개인정보부터 챙겼어요.</div>
+    <div class="mw" id="s6w"><div class="bar"><i></i><i></i><i></i><b>safety</b></div>
+      <div class="row3">
+        <div class="sf" id="s6a"><h5>학번 · 이름은 비공개</h5><p>본인과 관리자만 볼 수 있어요</p><div class="vis"><span id="s6v" class="blur">10101 홍길동</span></div></div>
+        <div class="sf" id="s6b"><h5>신고 3번이면 자동 숨김</h5><p>서로 다른 3명이 신고하면 가려져요</p><div class="vis"><i class="dot" id="d1"></i><i class="dot" id="d2"></i><i class="dot" id="d3"></i><span id="s6r" style="margin-left:14px;color:#8F897A">보이는 중</span></div></div>
+        <div class="sf" id="s6c"><h5>비밀번호는 저장하지 않아요</h5><p>섞은 값(해시)만 남겨요</p><div class="vis mono" style="font-size:26px;width:420px;justify-content:flex-end;text-align:right;word-break:break-all"><span id="s6h">part2026ok</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7 만든 방법 -->
+  <div class="sn" id="s7">
+    <div class="kick">어떻게 만들었나</div>
+    <div class="tx" id="s7t" style="left:140px;top:130px;font-size:104px;font-weight:800">서버 없이, 무료로,<br><span class="am">한 번에 배포.</span></div>
+    <svg viewBox="0 0 1920 1080"><g id="s7e" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3">
+      <path id="e1" d="M440 700 H 760"/><path id="e2" d="M1060 700 C 1180 700,1180 560,1300 560"/><path id="e3" d="M1060 700 C 1180 700,1180 840,1300 840"/></g>
+      <circle id="p1" r="10" fill="#F2B33D"/><circle id="p2" r="10" fill="#F2B33D"/><circle id="p3" r="10" fill="#F2B33D"/></svg>
+    <div class="nd" id="n1" style="left:140px;top:630px"><div><b>브라우저</b><span>HTML · CSS · JS</span></div></div>
+    <div class="nd hot" id="n2" style="left:760px;top:630px"><div><b>Cloudflare</b><span>Worker + Hono</span></div></div>
+    <div class="nd" id="n3" style="left:1300px;top:490px"><div><b>D1</b><span>회원 · 작품 · 감상</span></div></div>
+    <div class="nd" id="n4" style="left:1300px;top:770px"><div><b>R2</b><span>작품 사진</span></div></div>
+    <div class="tx" id="s7c" style="left:140px;top:930px;font:600 34px 'SF Mono',ui-monospace,Menlo,monospace;color:#CFC8B8"><span class="am">$</span> npm run deploy &nbsp;<span style="color:#4ADE80">✓</span> 화면 + 서버 + DB 한 번에</div>
+  </div>
+
+  <!-- 8 숫자 -->
+  <div class="sn" id="s8">
+    <div class="kick">숫자로 보면</div>
+    <div class="tx" id="s8t" style="left:140px;top:140px;font-size:104px;font-weight:800">네 명이 만든,<br><span class="am">진짜 서비스.</span></div>
+    <div class="big4" id="b1" style="left:140px;top:440px"><b><i style="font-style:normal" data-n="3000">0</i><small>줄</small></b><span>코드, 22개 파일</span></div>
+    <div class="big4" id="b2" style="left:1000px;top:440px"><b><i style="font-style:normal" data-n="27">0</i><small>번</small></b><span>PR로 나눠 합침</span></div>
+    <div class="big4" id="b3" style="left:140px;top:750px"><b><i style="font-style:normal" data-n="75">0</i><small>개</small></b><span>자동 테스트 통과</span></div>
+    <div class="big4" id="b4" style="left:1000px;top:750px"><b><i style="font-style:normal" data-n="1">0</i><small>개</small></b><span>서버 라이브러리</span></div>
+  </div>
+
+  <!-- 9 작품 카드 -->
+  <div class="sn" id="s9">
+    <div class="fz"><img src="../slides/media/wall-home.jpg" alt=""></div><div class="fz"><img src="../slides/media/wall-works.jpg" alt=""></div>
+    <div class="fz"><img src="../slides/media/hero.jpg" alt=""></div><div class="fz"><img src="../slides/media/wall-signup.jpg" alt=""></div>
+    <div class="fz"><img src="../slides/media/works.jpg" alt=""></div><div class="fz"><img src="../slides/media/home.jpg" alt=""></div>
+    <div class="fz"><img src="../slides/media/wall-works.jpg" alt=""></div><div class="fz"><img src="../slides/media/wall-home.jpg" alt=""></div>
+    <div class="tx" id="s9t" style="left:0;right:0;top:400px;text-align:center;font-size:150px;font-weight:800;text-shadow:0 8px 60px rgba(0,0,0,.9)">친구 작품이<br><span class="am">한 곳에.</span></div>
+  </div>
+
+  <!-- 10 마무리 -->
+  <div class="sn" id="s10">
+    <div class="tx" id="s10a" style="left:0;right:0;top:230px;text-align:center;font-size:150px;font-weight:800">링크 말고, <span class="am">작품으로.</span></div>
+    <div id="logo"><span>P</span>ART</div>
+    <div class="tx" id="s10b" style="left:0;right:0;top:700px;text-align:center;font-size:56px;font-weight:600;color:#CFC8B8">자신만의 작품을 만든 사람들의 작은 발자취</div>
+    <div class="tx mono" id="s10c" style="left:0;right:0;top:840px;text-align:center;font-size:58px;font-weight:600">p-art.swx2.workers.dev</div>
+  </div>
+
+  <div id="cur"><div id="ring"></div><svg width="64" height="64" viewBox="0 0 24 24"><path d="M4 2l16 9.5-7 1.6L9.8 20z" fill="#F5F2EA" stroke="#08080A" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+  <div id="grain"></div>
+</div>
+<script>
+// [뜻/역할] 시간 t(초)만 받아 그 순간의 모든 장면을 그려요. [작성 이유] 같은 t면 언제나 같은 화면이라 캡처·녹화가 정확해요.
+const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,back=x=>{const c=1.70158,d=c+1;return 1+d*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const typed=(s,t,a,cps)=>s.slice(0,Math.max(0,Math.min(s.length,Math.floor((t-a)*cps))));
+// 요소가 a~b에 들어오고 c~d에 나가요(아래에서 올라오며 또렷해져요)
+function show(el,t,a,b,c,d,dy=40,sc=.96){const i=eo(seg(t,a,b)),o=1-eio(seg(t,c,d)),v=i*o;el.style.opacity=v;el.style.transform=`translateY(${(1-i)*dy-(1-o)*24}px) scale(${sc+(1-sc)*i})`;el.style.filter=`blur(${(1-v)*10}px)`}
+const scenes=[[0,4.6,'s1'],[4.4,8.8,'s2'],[8.5,11.8,'s3'],[11.5,17.2,'s4'],[17,22.2,'s5'],[22,27.2,'s6'],[27,32.2,'s7'],[32,36.7,'s8'],[36.5,41.2,'s9'],[41,47.5,'s10']];
+const cur=$('cur'),ring=$('ring');
+function center(el){const f=$('frame').getBoundingClientRect(),r=el.getBoundingClientRect(),s=f.width/1920;return[(r.left-f.left+r.width/2)/s,(r.top-f.top+r.height/2)/s]}
+// 커서가 path(시각,x,y) 목록을 따라 부드럽게 움직여요
+function cursor(t,pts,clicks){let x=pts[0][1],y=pts[0][2];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];if(t>=b[0]){x=b[1];y=b[2]}else if(t>a[0]){const k=eio(seg(t,a[0],b[0]));x=a[1]+(b[1]-a[1])*k;y=a[2]+(b[2]-a[2])*k;break}}
+  cur.style.display=(t>=pts[0][0]&&t<=pts[pts.length-1][0]+.7)?'block':'none';cur.style.transform=`translate(${x}px,${y}px)`;
+  let r=0;for(const c of clicks){const k=seg(t,c,c+.28);if(k>0&&k<1)r=Math.max(r,1-k),ring.style.transform=`scale(${.4+k*1.4})`}ring.style.opacity=r}
+function render(t){
+  // 빛
+  $('g1').style.transform=`translate(${Math.sin(t*.5)*90}px,${Math.cos(t*.4)*60}px) scale(${1+Math.sin(t*.7)*.06})`;$('g1').style.opacity=(t>8.4&&t<11.9)?0:.5+.3*Math.sin(t*.9);
+  $('g2').style.transform=`translate(${Math.cos(t*.5)*100}px,0)`;$('g2').style.opacity=.4+.2*Math.sin(t*.6);
+  scenes.forEach(([a,b,id])=>$(id).style.display=(t>=a&&t<b)?'block':'none');
+  cur.style.display='none';
+  // S1
+  if(t<4.7){show($('s1a'),t,.2,.9,4.0,4.5);show($('s1b'),t,1.0,1.7,4.0,4.5);show($('s1c'),t,2.2,2.9,4.0,4.5);
+    document.querySelectorAll('#s1 .fc').forEach((e,i)=>{const v=eo(seg(t,.6+i*.2,1.4+i*.2))*(1-eio(seg(t,4.0,4.5)));e.style.opacity=v*.6;e.style.transform=`translate(${-t*(14+i*5)}px,${Math.sin(t*.8+i)*16}px)`})}
+  // S2
+  if(t>=4.4&&t<8.9){const T=t-4.4;document.querySelectorAll('.sc2').forEach((e,i)=>{const rot=[-4,3,-6,5,-3,4][i],a=.2+i*.42,i1=eo(seg(T,a,a+.5)),o=eio(seg(T,3.0,3.5));
+      e.style.opacity=i1*(1-o);e.style.transform=`translateY(${(1-i1)*34}px) rotate(${rot*(1-.3*o)}deg) scale(${.9+.1*i1-.5*o})`;e.style.filter=`blur(${(1-i1)*8}px)`});
+    show($('s2z'),T,3.3,3.9,4.2,4.5,30,.9)}
+  // S3 (호박색 와이프)
+  if(t>=8.5&&t<11.9){const T=t-8.5,open=eo(seg(T,0,.55)),close=eio(seg(T,2.7,3.2));
+    $('amber').style.clipPath=`circle(${open*1500*(1-close)}px at 50% 50%)`;
+    [...$('s3big').children].forEach((s,i)=>{const k=back(seg(T,.3+i*.1,.8+i*.1));s.style.opacity=clamp(k)*(1-close);s.style.transform=`translateY(${(1-clamp(k))*-260}px) scale(${.9+.1*clamp(k)})`});
+    show($('s3sub'),T,1.0,1.5,2.7,3.1,30);$('s3sub').style.color='#0A0A0C';show($('s3tag'),T,1.4,1.9,2.7,3.1,20);$('s3tag').style.translate='-50% 0'}
+  // 기능 3선 공통
+  const feat=(id,T,len)=>{const o=1-eio(seg(T,len-.5,len)),n=$(id+'n'),tt=$(id+'t'),d=$(id+'d'),w=$(id+'w');
+    n.style.opacity=eo(seg(T,.1,.7))*o;n.style.transform=`translateX(${(1-eo(seg(T,.1,.8)))*-120}px)`;
+    show(tt,T,.35,.95,len-.5,len,50);show(d,T,.6,1.2,len-.5,len,40);
+    const wi=eo(seg(T,.3,1.0));w.style.opacity=wi*o;w.style.transform=`translateX(${(1-wi)*120}px) scale(${.96+.04*wi})`};
+  // S4 작품 걸기
+  if(t>=11.5&&t<17.3){const T=t-11.5;feat('s4',T,5.6);
+    const title='우리 반 시간표 도우미';$('s4x').textContent=typed(title,T,1.5,10);$('s4f').classList.toggle('focus',T>1.3&&T<4.8);$('s4c').style.opacity=(T>1.3&&T<3.9&&Math.floor(T*2.4)%2==0)?1:0;
+    const imgs=$('s4d2').querySelectorAll('img');imgs.forEach((im,i)=>{const k=back(seg(T,2.7+i*.25,3.2+i*.25));im.style.opacity=clamp(k);im.style.transform=`scale(${.6+.4*clamp(k)})`});$('s4dh').style.opacity=T>2.6?0:1;
+    $('s4ch').classList.toggle('on',T>3.7);$('s4p').style.transform=`scale(${T>4.0&&T<4.18?.94:1})`;
+    const k=back(seg(T,4.2,4.7)),o=1-eio(seg(T,5.0,5.4));$('s4ts').style.opacity=clamp(k)*o;$('s4ts').style.transform=`translateY(${(1-clamp(k))*30}px) scale(${.8+.2*clamp(k)})`;
+    // 커서
+    const f=center($('s4f')),dd=center($('s4d2')),ch=center($('s4ch')),pb=center($('s4p'));
+    cursor(T,[[.9,f[0]+700-300,f[1]+300],[1.3,f[0]-120,f[1]+12],[2.4,f[0]-120,f[1]+12],[2.9,dd[0]+120,dd[1]+10],[3.3,dd[0]+120,dd[1]+10],[3.7,ch[0],ch[1]+8],[4.0,pb[0],pb[1]+6],[5.0,pb[0]+40,pb[1]+60]],[1.3,3.7,4.0])}
+  // S5 둘러보고 응원
+  if(t>=17&&t<22.3){const T=t-17;feat('s5',T,5.2);
+    const game=T>1.4;$('s5a').classList.toggle('on',!game);$('s5g').classList.toggle('on',game);
+    document.querySelectorAll('#s5 .cd').forEach(c=>{const hide=game&&c.dataset.c!=='g',k=eo(seg(T,1.45,1.9));c.style.opacity=hide?1-k*.82:1;c.style.transform=hide?`scale(${1-.05*k})`:'scale(1)'});
+    const hot=T>2.7;$('s5h').textContent=hot?'♥ 13':'♥ 12';$('s5h').style.color=hot?'#F2B33D':'#CFC7B4';$('s5h').style.transform=hot?`scale(${1+.6*Math.max(0,1-seg(T,2.7,3.1))})`:'';
+    $('s5b').textContent=typed('색 조합이 좋아요!',T,3.3,9);
+    const g=center($('s5g')),h=center($('s5h'));
+    cursor(T,[[.7,g[0]+300,g[1]+250],[1.3,g[0],g[1]+6],[2.0,g[0]+40,g[1]+30],[2.6,h[0]-10,h[1]+8],[3.1,h[0]-10,h[1]+8],[3.4,h[0]+120,h[1]+180]],[1.35,2.7])}
+  // S6 안전
+  if(t>=22&&t<27.3){const T=t-22;feat('s6',T,5.2);
+    ['s6a','s6b','s6c'].forEach((id,i)=>{const k=eo(seg(T,.7+i*1.4,1.3+i*1.4));$(id).style.opacity=k;$(id).style.transform=`translateY(${(1-k)*40}px)`});
+    $('s6v').classList.toggle('blur',!(T>1.8&&T<2.4));
+    ['d1','d2','d3'].forEach((id,i)=>$(id).classList.toggle('on',T>2.6+i*.45));$('s6r').textContent=T>3.9?'숨김 처리됨':'보이는 중';$('s6r').style.color=T>3.9?'#FF6B6B':'#8F897A';
+    $('s6b').style.background=T>3.9?'rgba(255,107,107,.12)':'rgba(0,0,0,.28)';
+    const pw='part2026ok',H='pbkdf2$100000$Kx9mTq2vLw0R$u8Yq3…',k2=seg(T,4.0,4.7);$('s6h').textContent=k2<=0?pw:(k2>=1?H:Array.from(H.slice(0,Math.floor(H.length*k2))).join('')+Array.from({length:3},()=>'#%$@*&'[Math.floor((t*30)%6)]).join(''))}
+  // S7 만든 방법
+  if(t>=27&&t<32.3){const T=t-27,o=1-eio(seg(T,4.7,5.2));show($('s7t'),T,.2,.8,4.7,5.2,40);
+    ['n1','n2','n3','n4'].forEach((id,i)=>{const k=back(seg(T,.9+i*.35,1.5+i*.35));$(id).style.opacity=clamp(k)*o;$(id).style.transform=`scale(${.8+.2*clamp(k)})`});
+    $('s7e').style.opacity=eo(seg(T,1.6,2.2))*o;
+    const pts=[['p1',440,700,760,700],['p2',1060,700,1300,560],['p3',1060,700,1300,840]];
+    pts.forEach(([id,x1,y1,x2,y2],i)=>{const ph=((T-2.0-(i?0.9:0)+10)%1.4)/1.4,vis=T>2.0+(i?.9:0)&&o>0;const el=$(id);el.setAttribute('cx',x1+(x2-x1)*eio(ph));el.setAttribute('cy',y1+(y2-y1)*eio(ph));el.style.opacity=vis?1:0});
+    show($('s7c'),T,3.0,3.6,4.7,5.2,24)}
+  // S8 숫자
+  if(t>=32&&t<36.8){const T=t-32,o=1-eio(seg(T,4.2,4.7));show($('s8t'),T,.2,.8,4.2,4.7,40);
+    ['b1','b2','b3','b4'].forEach((id,i)=>{const e=$(id),k=eo(seg(T,.8+i*.3,1.4+i*.3));e.style.opacity=k*o;e.style.transform=`translateY(${(1-k)*50}px)`;
+      const n=e.querySelector('i'),to=+n.dataset.n,c=eo(seg(T,.9+i*.3,2.0+i*.3));n.textContent=Math.round(to*c).toLocaleString()})}
+  // S9 떠다니는 작품 카드
+  if(t>=36.5&&t<41.3){const T=t-36.5,o=1-eio(seg(T,4.0,4.6));
+    const P=[[100,640,0.9],[520,100,0.6],[980,720,1.0],[1380,120,0.7],[1450,600,0.9],[40,160,0.7],[760,330,0.5],[1130,380,0.5]];
+    document.querySelectorAll('.fz').forEach((e,i)=>{const [x,y,s]=P[i],k=eo(seg(T,.1+i*.12,.9+i*.12)),dr=Math.sin(T*.9+i)*22;
+      e.style.opacity=k*o*(i>5?.45:.95);e.style.transform=`translate(${x+dr}px,${y+(1-k)*140-T*(10+i*3)}px) rotate(${(i%2?-1:1)*(4+i%3*2)}deg) scale(${s})`;e.style.filter=i>5?'blur(5px)':'none'});
+    show($('s9t'),T,.7,1.4,4.0,4.6,40)}
+  // S10 마무리
+  if(t>=41&&t<47.6){const T=t-41;show($('s10a'),T,.2,.9,2.2,2.7,50);
+    const li=eo(seg(T,2.6,3.5));$('logo').style.opacity=li;$('logo').style.transform=`scale(${1.12-.12*li})`;$('logo').style.filter=`blur(${(1-li)*18}px)`;
+    show($('s10b'),T,3.4,4.0,99,100,24);$('s10c').style.opacity=eo(seg(T,3.9,4.5));$('s10c').style.transform=`translateY(${(1-eo(seg(T,3.9,4.5)))*20}px)`;
+    $('s10a').style.top=(230+eio(seg(T,2.2,2.7))*-130)+'px'}
+}
+const q=new URLSearchParams(location.search),fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);$('frame').style.transform=`scale(${s})`};addEventListener('resize',fit);fit();
+let t0=null;window.render=render;window.__go=()=>{t0=performance.now()};
+window.__loop=()=>{(function L(){const t=Math.min(47.5,(performance.now()-t0)/1000);render(t);if(t<47.5)requestAnimationFrame(L)})()};
+if(q.has('t'))render(parseFloat(q.get('t')));else if(q.has('manual'))render(0);else{t0=performance.now();window.__loop()}
+</script>
+</body>
+</html>
